@@ -1,0 +1,350 @@
+{
+  "version": "1.0.0-cleanroom",
+  "totalModulesCovered": 57,
+  "expectedModules": 57,
+  "all57Covered": true,
+  "modules": [
+    {
+      "referencePath": "src/main/agentchat.js",
+      "category": "main-agent",
+      "responsibility": "Agent Chat orchestrator, ephemeral HTTP MCP bridge, 14 MCP tools, 5 confirmation gates, agent_chat table",
+      "clipjungCleanRoomTarget": "src/main/agent/orchestrator.ts + mcp-bridge.ts"
+    },
+    {
+      "referencePath": "src/main/aiedit.js",
+      "category": "media-ai",
+      "responsibility": "Extracts 6-to-12 frame contact sheets (240px/270px) for AI shot planning and post-render visual QC auto-fix",
+      "clipjungCleanRoomTarget": "src/main/media/ai-qc.ts"
+    },
+    {
+      "referencePath": "src/main/applog.js",
+      "category": "main-ops",
+      "responsibility": "Rolling log capture, secret scrubbing, crash tail inspection",
+      "clipjungCleanRoomTarget": "src/main/ops/logger.ts"
+    },
+    {
+      "referencePath": "src/main/autopost.js",
+      "category": "scheduler",
+      "responsibility": "Autopilot scheduler loop: plans daily quotas, selects footage/products, triggers cut pipeline, respects approval gate",
+      "clipjungCleanRoomTarget": "src/main/scheduler/autopilot.ts"
+    },
+    {
+      "referencePath": "src/main/backup.js",
+      "category": "main-ops",
+      "responsibility": "Google Drive sync/backup detection and asset snapshot backup",
+      "clipjungCleanRoomTarget": "src/main/ops/cloud-sync.ts"
+    },
+    {
+      "referencePath": "src/main/claude-detect.js",
+      "category": "main-agent",
+      "responsibility": "Detects installed Claude Code CLI, Node, Git, Chrome/Edge, and parses unified rate-limit quota windows",
+      "clipjungCleanRoomTarget": "src/main/agent/env-detector.ts"
+    },
+    {
+      "referencePath": "src/main/claude.js",
+      "category": "main-agent",
+      "responsibility": "Spawns claude.exe CLI with stripped env vars, MCP config, streaming JSON parser, token/cost accounting",
+      "clipjungCleanRoomTarget": "src/main/agent/claude-runner.ts"
+    },
+    {
+      "referencePath": "src/main/db.js",
+      "category": "main-data",
+      "responsibility": "SQLite DatabaseSync initialization, WAL/FK pragmas, 10 base/migrated tables, CRUD queries",
+      "clipjungCleanRoomTarget": "src/main/db/client.ts + migrations.ts"
+    },
+    {
+      "referencePath": "src/main/editor.js",
+      "category": "media-engine",
+      "responsibility": "Core 1080x1920 composition engine (raw/remix/merge/talk), FNV-1a accLook(), silence trim, PNG overlay capture, muxing",
+      "clipjungCleanRoomTarget": "src/main/media/composer.ts"
+    },
+    {
+      "referencePath": "src/main/facebook.js",
+      "category": "social-facebook",
+      "responsibility": "Facebook Pages Graph API + Web automation publisher, token refresh, cooling window",
+      "clipjungCleanRoomTarget": "src/main/social/meta-graph.ts"
+    },
+    {
+      "referencePath": "src/main/footage.js",
+      "category": "media-library",
+      "responsibility": "Manages footage table, folder scanning, usage rotation, trash/reset, Google Drive folder helpers",
+      "clipjungCleanRoomTarget": "src/main/library/footage-repo.ts"
+    },
+    {
+      "referencePath": "src/main/fx.js",
+      "category": "media-fx",
+      "responsibility": "Translates 14 color-grading sliders and FX presets into FFmpeg eq/hue/vignette/noise/unsharp/bilateral filter chains",
+      "clipjungCleanRoomTarget": "src/main/media/color-filters.ts"
+    },
+    {
+      "referencePath": "src/main/hfext.js",
+      "category": "automation-bridge",
+      "responsibility": "Loopback HTTP bridge (47321-47325) for companion Chrome extension long-polling",
+      "clipjungCleanRoomTarget": "src/main/automation/extension-bridge.ts"
+    },
+    {
+      "referencePath": "src/main/license.js",
+      "category": "main-licensing",
+      "responsibility": "Hardware fingerprint + remote worker license verification",
+      "clipjungCleanRoomTarget": "Replaced by Stripe Checkout + Supabase Auth subscription check in ClipJung"
+    },
+    {
+      "referencePath": "src/main/main.js",
+      "category": "main-core",
+      "responsibility": "App bootstrap, BrowserWindow lifecycle, 92 core IPC handlers, pdmedia:// protocol, drive/chrome setup",
+      "clipjungCleanRoomTarget": "src/main/bootstrap/app.ts + src/main/ipc/*.ts"
+    },
+    {
+      "referencePath": "src/main/media.js",
+      "category": "media-engine",
+      "responsibility": "FFmpeg/PCM utilities: ffprobe metadata, f32le decode, BPM beat detection, audio mixing, mjpeg render, loudnorm, sceneCuts",
+      "clipjungCleanRoomTarget": "src/main/media/audio-dsp.ts + ffmpeg-runner.ts"
+    },
+    {
+      "referencePath": "src/main/phonein.js",
+      "category": "media-intake",
+      "responsibility": "LAN HTTP upload server (ports 8791-8795, 24-hex token, QR PNG via qrcode) for phone-to-PC video intake",
+      "clipjungCleanRoomTarget": "src/main/intake/lan-upload.ts"
+    },
+    {
+      "referencePath": "src/main/secrets.js",
+      "category": "main-security",
+      "responsibility": "Electron safeStorage encrypted JSON credential store in userData",
+      "clipjungCleanRoomTarget": "src/main/security/vault.ts"
+    },
+    {
+      "referencePath": "src/main/shop.js",
+      "category": "commerce-affiliate",
+      "responsibility": "TikTok Shop streamer showcase intake, product DB sync, commission metrics, and selling-angle definitions",
+      "clipjungCleanRoomTarget": "src/main/commerce/tiktok-shop.ts"
+    },
+    {
+      "referencePath": "src/main/social.js",
+      "category": "social-publish",
+      "responsibility": "Unified multi-platform publishing router, caption formatting per platform, retry/cancel, status tracking",
+      "clipjungCleanRoomTarget": "src/main/social/publisher.ts"
+    },
+    {
+      "referencePath": "src/main/subs.js",
+      "category": "media-subs",
+      "responsibility": "Generates UTF-8 BOM ASS subtitles across 6 visual styles, 14 Thai TTFs, Intl.Segmenter word-level karaoke timing",
+      "clipjungCleanRoomTarget": "src/main/media/ass-subtitles.ts"
+    },
+    {
+      "referencePath": "src/main/texts-pack.js",
+      "category": "ai-copy",
+      "responsibility": "Categorized fallback copy templates (10 commerce/niche categories, placeholder interpolation)",
+      "clipjungCleanRoomTarget": "src/main/ai/template-pack.ts"
+    },
+    {
+      "referencePath": "src/main/texts.js",
+      "category": "ai-copy",
+      "responsibility": "Multi-provider LLM client (Claude CLI, PD Gateway, Gemini, OpenAI, Anthropic) + vision/copy prompt builder",
+      "clipjungCleanRoomTarget": "src/main/ai/llm-router.ts"
+    },
+    {
+      "referencePath": "src/main/updater.js",
+      "category": "main-ops",
+      "responsibility": "electron-updater GitHub releases integration and safe writable-dir install check",
+      "clipjungCleanRoomTarget": "src/main/ops/updater.ts"
+    },
+    {
+      "referencePath": "src/main/voice.js",
+      "category": "media-voice",
+      "responsibility": "TTS provider client for pdclone and ElevenLabs (eleven_v3 + 18 premade voices) + duration probing",
+      "clipjungCleanRoomTarget": "src/main/media/tts-client.ts"
+    },
+    {
+      "referencePath": "src/main/webgen.js",
+      "category": "automation-webgen",
+      "responsibility": "Dual-backend Electron BrowserWindow & Chrome CDP manager for 14 AI/social web portals",
+      "clipjungCleanRoomTarget": "src/main/automation/browser-session-mgr.ts"
+    },
+    {
+      "referencePath": "src/main/webkit/flow/flow-api-new.js",
+      "category": "automation-provider",
+      "responsibility": "Google Flow (Imagen/Veo) RPC batch orchestration",
+      "clipjungCleanRoomTarget": "src/main/providers/google-vertex-adapter.ts"
+    },
+    {
+      "referencePath": "src/main/webkit/grok/grok-engine.js",
+      "category": "automation-provider",
+      "responsibility": "Grok Imagine prompt submission and media extraction engine",
+      "clipjungCleanRoomTarget": "src/main/providers/xai-adapter.ts"
+    },
+    {
+      "referencePath": "src/main/webkit/instagram-page.js",
+      "category": "social-instagram",
+      "responsibility": "Instagram web Reels upload, caption/toggle control, and scheduled share automation",
+      "clipjungCleanRoomTarget": "src/main/social/instagram-graph.ts"
+    },
+    {
+      "referencePath": "src/main/webkit/meta/meta-engine.js",
+      "category": "automation-provider",
+      "responsibility": "Meta AI composer/image attachment and generation collector engine",
+      "clipjungCleanRoomTarget": "src/main/providers/fal-replicate-adapter.ts"
+    },
+    {
+      "referencePath": "src/main/webkit/shopee/shopee-engine.js",
+      "category": "commerce-affiliate",
+      "responsibility": "Shopee Affiliate v3 product list & GraphQL affiliate link generator",
+      "clipjungCleanRoomTarget": "src/main/commerce/shopee-open-api.ts"
+    },
+    {
+      "referencePath": "src/main/webkit/tiktok-page.js",
+      "category": "social-tiktok",
+      "responsibility": "TikTok Studio DOM automation for upload, Thai/EN captions, product basket link, and scheduling",
+      "clipjungCleanRoomTarget": "src/main/social/tiktok-api.ts"
+    },
+    {
+      "referencePath": "src/main/webkit/vids/vids-engine.js",
+      "category": "automation-provider",
+      "responsibility": "Google Vids scene attachment, prompt send, and render polling engine",
+      "clipjungCleanRoomTarget": "src/main/providers/programmatic-vids-adapter.ts"
+    },
+    {
+      "referencePath": "src/main/webkit/x-page.js",
+      "category": "social-x",
+      "responsibility": "X web composer media upload and scheduled post automation",
+      "clipjungCleanRoomTarget": "src/main/social/x-api.ts"
+    },
+    {
+      "referencePath": "src/main/webkit/youtube-page.js",
+      "category": "social-youtube",
+      "responsibility": "YouTube Studio upload automation, Shorts detection, channel switcher, 12h timezone scheduler",
+      "clipjungCleanRoomTarget": "src/main/social/youtube-api.ts"
+    },
+    {
+      "referencePath": "src/mcp/server.js",
+      "category": "mcp-bridge",
+      "responsibility": "Stdio JSON-RPC 2025-06-18 MCP proxy translating stdio tool calls into authenticated HTTP /tools and /call",
+      "clipjungCleanRoomTarget": "packages/mcp-stdio/server.ts"
+    },
+    {
+      "referencePath": "src/preload.js",
+      "category": "preload",
+      "responsibility": "Exposes contextBridge window.pd (call, onChanged, onAgent, pathOf)",
+      "clipjungCleanRoomTarget": "src/preload/index.ts"
+    },
+    {
+      "referencePath": "ui/agentchat.js",
+      "category": "ui-agent",
+      "responsibility": "Agent Chat streaming transcript panel, tool progress cards, and interactive confirmation card",
+      "clipjungCleanRoomTarget": "src/renderer/features/agent/AgentChatPanel.tsx"
+    },
+    {
+      "referencePath": "ui/app.js",
+      "category": "ui-core",
+      "responsibility": "Renderer state store, navigation router, snapshot sync, spaces/accounts & settings views",
+      "clipjungCleanRoomTarget": "src/renderer/app/store-and-views.ts"
+    },
+    {
+      "referencePath": "ui/ask.js",
+      "category": "ui-dialog",
+      "responsibility": "In-app modal prompt/confirm/choice helper wrapping async UI decisions",
+      "clipjungCleanRoomTarget": "src/renderer/components/AskDialog.tsx"
+    },
+    {
+      "referencePath": "ui/claude.js",
+      "category": "ui-claude",
+      "responsibility": "Claude Code runtime setup wizard, CLI login code flow, quota meters (5h/7d windows)",
+      "clipjungCleanRoomTarget": "src/renderer/features/settings/ClaudeSetup.tsx"
+    },
+    {
+      "referencePath": "ui/cut.js",
+      "category": "ui-cut",
+      "responsibility": "Quick-cut workflow wizard, footage ordering, voice/BGM picker, render progress stream",
+      "clipjungCleanRoomTarget": "src/renderer/features/cut/CutWizard.tsx"
+    },
+    {
+      "referencePath": "ui/deco.js",
+      "category": "ui-deco",
+      "responsibility": "Persistent overlay decoration/emoji/FX/speed drawer (localStorage cpDeco)",
+      "clipjungCleanRoomTarget": "src/renderer/features/studio/DecoPanel.tsx"
+    },
+    {
+      "referencePath": "ui/fxdata.js",
+      "category": "ui-fx",
+      "responsibility": "12 emoji/sticker categories (EMO_CATS) and 6 composite FX toggle specs",
+      "clipjungCleanRoomTarget": "src/shared/fx-catalog.ts"
+    },
+    {
+      "referencePath": "ui/index.html",
+      "category": "ui-shell",
+      "responsibility": "Single-page Electron shell defining 9 views (v-studio, v-dash, v-accounts, v-acc, v-clips, v-made, v-queue, v-texts, v-settings) & modals",
+      "clipjungCleanRoomTarget": "src/renderer/index.html"
+    },
+    {
+      "referencePath": "ui/library.js",
+      "category": "ui-library",
+      "responsibility": "Footage library browser, filtering, preview player (pdmedia://), folder assignment",
+      "clipjungCleanRoomTarget": "src/renderer/features/library/FootageLibrary.tsx"
+    },
+    {
+      "referencePath": "ui/marquee.js",
+      "category": "ui-interaction",
+      "responsibility": "Mouse drag-selection marquee across .libgrid/.wz-grid/.cutgrid cards",
+      "clipjungCleanRoomTarget": "src/renderer/components/MarqueeSelect.ts"
+    },
+    {
+      "referencePath": "ui/mascot.js",
+      "category": "ui-companion",
+      "responsibility": "Floating 6-state animated helper mascot with contextual tips (localStorage pdMascot)",
+      "clipjungCleanRoomTarget": "src/renderer/components/CompanionMascot.tsx"
+    },
+    {
+      "referencePath": "ui/overlay.js",
+      "category": "ui-overlay",
+      "responsibility": "32 WOFF2 UI fonts (OVL.FONTS), 11 visual looks (OVL.LOOKS), 14 color sliders, 17 FX_PRESETS",
+      "clipjungCleanRoomTarget": "src/shared/overlay-tokens.ts"
+    },
+    {
+      "referencePath": "ui/presets.js",
+      "category": "ui-presets",
+      "responsibility": "11 commerce/niche STYLE_PRESETS definitions and default layout geometry",
+      "clipjungCleanRoomTarget": "src/shared/presets.ts"
+    },
+    {
+      "referencePath": "ui/queue.js",
+      "category": "ui-queue",
+      "responsibility": "Publishing schedule queue, calendar slots, approve/post-now/retry/cancel controls",
+      "clipjungCleanRoomTarget": "src/renderer/features/queue/QueueBoard.tsx"
+    },
+    {
+      "referencePath": "ui/revise.js",
+      "category": "ui-revise",
+      "responsibility": "Clip revision dialog re-rendering headline/caption/trim on existing clips",
+      "clipjungCleanRoomTarget": "src/renderer/features/clips/ReviseModal.tsx"
+    },
+    {
+      "referencePath": "ui/studio.js",
+      "category": "ui-studio",
+      "responsibility": "Interactive vertical video studio canvas, live overlay preview, font/look/price/FOMO inspector",
+      "clipjungCleanRoomTarget": "src/renderer/features/studio/StudioCanvas.tsx"
+    },
+    {
+      "referencePath": "ui/tour.js",
+      "category": "ui-onboarding",
+      "responsibility": "First-run guided UI spotlight tour",
+      "clipjungCleanRoomTarget": "src/renderer/features/onboarding/Tour.tsx"
+    },
+    {
+      "referencePath": "ui/tpl.js",
+      "category": "ui-templates",
+      "responsibility": "Custom/built-in studio template saver, loader, and preset gallery",
+      "clipjungCleanRoomTarget": "src/renderer/features/templates/TemplatePicker.tsx"
+    },
+    {
+      "referencePath": "ui/whatsnew.js",
+      "category": "ui-changelog",
+      "responsibility": "Version release changelog modal shown after updates",
+      "clipjungCleanRoomTarget": "src/renderer/components/WhatsNewModal.tsx"
+    },
+    {
+      "referencePath": "app.asar.unpacked/src/mcp/server.js",
+      "category": "mcp-bridge-unpacked",
+      "responsibility": "ASAR-unpacked copy of src/mcp/server.js spawned directly by Claude CLI via ELECTRON_RUN_AS_NODE=1",
+      "clipjungCleanRoomTarget": "dist/mcp-stdio/server.cjs (asarUnpack)"
+    }
+  ]
+}

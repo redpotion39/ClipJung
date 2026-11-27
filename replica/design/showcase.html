@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <title>ClipJung Design System — Isolated /design Showcase</title>
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .wrap { max-width: var(--layout-max-w); margin: 0 auto; padding: var(--space-6); display: grid; gap: var(--space-6); }
+    .hdr { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-4); }
+    .title { font-family: var(--font-display); font-size: var(--type-xl-size); line-height: var(--type-xl-line); font-weight: 700; margin: 0; }
+    .sub { color: var(--color-text-muted); margin-top: var(--space-1); font-size: var(--type-sm-size); }
+    .sec { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-5); box-shadow: var(--shadow-card); }
+    .sec h2 { font-family: var(--font-display); font-size: var(--type-lg-size); margin: 0 0 var(--space-4); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-3); }
+    .swatch-card { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-2); display: flex; align-items: center; gap: var(--space-3); }
+    .swatch-chip { width: 34px; height: 34px; border-radius: var(--radius-sm); border: 1px solid var(--color-border-input); flex: none; }
+    .swatch-meta { display: flex; flex-direction: column; font-size: var(--type-xs-size); }
+    .muted { color: var(--color-text-muted); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; font-weight: 600; border-radius: var(--radius-md); border: 1px solid transparent; cursor: pointer; font-family: var(--font-sans); }
+    .btn-sm { height: 32px; padding: 0 12px; font-size: var(--type-xs-size); border-radius: var(--radius-sm); }
+    .btn-md { height: 40px; padding: 0 16px; font-size: var(--type-sm-size); }
+    .btn-lg { height: 48px; padding: 0 20px; font-size: var(--type-base-size); }
+    .btn-pri { background: var(--color-accent); color: var(--color-on-accent); }
+    .btn-sec { background: var(--color-surface-2); color: var(--color-text); border-color: var(--color-border-input); }
+    .btn-gho { background: transparent; color: var(--color-text-muted); }
+    .btn-dan { background: var(--color-danger); color: var(--color-on-danger); }
+    .btn[disabled] { opacity: 0.45; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; padding: 3px 10px; border-radius: var(--radius-pill); border: 1px solid var(--color-border); background: var(--color-surface-2); font-size: var(--type-xs-size); font-weight: 500; }
+    .dot { width: 6px; height: 6px; border-radius: var(--radius-pill); }
+    .field { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+    .inp { height: 40px; border-radius: var(--radius-md); background: var(--color-surface-2); border: 1px solid var(--color-border-input); color: var(--color-text); padding: 0 12px; font-size: var(--type-sm-size); }
+    .inp-err { border-color: var(--color-danger); }
+    .kpi { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); }
+    .kpi-v { font-family: var(--font-display); font-size: var(--type-xl-size); font-weight: 700; margin-top: 4px; }
+    .seg { display: inline-flex; background: var(--color-bg-rail); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 4px; gap: 4px; }
+    .seg span { padding: 6px 12px; border-radius: var(--radius-sm); font-size: var(--type-xs-size); color: var(--color-text-muted); }
+    .seg .on { background: var(--color-surface-3); color: var(--color-text); font-weight: 600; }
+    .phone { width: 320px; aspect-ratio: 9 / 16; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 18px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; box-shadow: var(--shadow-modal); }
+    .phone-safe { border: 1px dashed var(--color-border-input); border-radius: var(--radius-md); height: 100%; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .head-pill { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 10px 12px; font-family: var(--font-display); font-size: 18px; font-weight: 700; }
+    .price-pill { display: inline-flex; align-items: baseline; gap: 8px; background: var(--color-accent); color: var(--color-on-accent); border-radius: var(--radius-pill); padding: 4px 14px; font-weight: 700; margin: 0 auto; }
+    .fomo-pill { background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-pill); padding: 6px 12px; font-size: 12px; }
+    .bar-bg { height: 8px; border-radius: var(--radius-pill); background: var(--color-surface-3); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: var(--radius-pill); }
+    .confirm-card { background: var(--color-surface-2); border: 1px solid var(--color-warning); border-radius: var(--radius-lg); padding: var(--space-4); display: flex; flex-direction: column; gap: 10px; }
+    .err-banner { border: 1px solid var(--color-danger); background: var(--color-surface-2); border-radius: var(--radius-lg); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .empty-box { border: 1px dashed var(--color-border); background: var(--color-bg-rail); border-radius: var(--radius-lg); padding: 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hdr">
+      <div>
+        <h1 class="title">ClipJung Design System &amp; Primitives (<code>/design</code>)</h1>
+        <p class="sub">Neutral clean-room tokens (accent placeholder awaiting /replica-brand) · WCAG 2.2 AA verified · SIL OFL Thai typography · Lucide icon system</p>
+      </div>
+      <span class="badge"><span class="dot" style="background: var(--color-success);"></span>26/26 Contrast Pairs PASS</span>
+    </header>
+
+    <section class="sec">
+      <h2>1. Colour Roles (5 Dark Surfaces + Neutral Accent + Semantic States)</h2>
+      <div class="swatches">
+        <div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-bg);"></div>
+      <div class="swatch-meta">
+        <code>--color-bg</code>
+        <span class="muted tabular-nums">#0b0d12</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-bg-rail);"></div>
+      <div class="swatch-meta">
+        <code>--color-bg-rail</code>
+        <span class="muted tabular-nums">#0f1218</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-surface);"></div>
+      <div class="swatch-meta">
+        <code>--color-surface</code>
+        <span class="muted tabular-nums">#141821</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-surface-2);"></div>
+      <div class="swatch-meta">
+        <code>--color-surface-2</code>
+        <span class="muted tabular-nums">#1b202d</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-surface-3);"></div>
+      <div class="swatch-meta">
+        <code>--color-surface-3</code>
+        <span class="muted tabular-nums">#242b3c</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-border);"></div>
+      <div class="swatch-meta">
+        <code>--color-border</code>
+        <span class="muted tabular-nums">#2a3245</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-border-input);"></div>
+      <div class="swatch-meta">
+        <code>--color-border-input</code>
+        <span class="muted tabular-nums">#7c89a6</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-text);"></div>
+      <div class="swatch-meta">
+        <code>--color-text</code>
+        <span class="muted tabular-nums">#eef1f6</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-text-muted);"></div>
+      <div class="swatch-meta">
+        <code>--color-text-muted</code>
+        <span class="muted tabular-nums">#9aa5ba</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-accent);"></div>
+      <div class="swatch-meta">
+        <code>--color-accent</code>
+        <span class="muted tabular-nums">#dce3f0</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-on-accent);"></div>
+      <div class="swatch-meta">
+        <code>--color-on-accent</code>
+        <span class="muted tabular-nums">#0b0d12</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-danger);"></div>
+      <div class="swatch-meta">
+        <code>--color-danger</code>
+        <span class="muted tabular-nums">#ff707d</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-on-danger);"></div>
+      <div class="swatch-meta">
+        <code>--color-on-danger</code>
+        <span class="muted tabular-nums">#0b0d12</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-success);"></div>
+      <div class="swatch-meta">
+        <code>--color-success</code>
+        <span class="muted tabular-nums">#4cd69e</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-on-success);"></div>
+      <div class="swatch-meta">
+        <code>--color-on-success</code>
+        <span class="muted tabular-nums">#0b0d12</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-warning);"></div>
+      <div class="swatch-meta">
+        <code>--color-warning</code>
+        <span class="muted tabular-nums">#f4bd58</span>
+      </div>
+    </div>
+<div class="swatch-card">
+      <div class="swatch-chip" style="background: var(--color-on-warning);"></div>
+      <div class="swatch-meta">
+        <code>--color-on-warning</code>
+        <span class="muted tabular-nums">#0b0d12</span>
+      </div>
+    </div>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <section class="sec">
+        <h2>2. Typography Scale &amp; Tabular Numerals</h2>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div style="font-family:var(--font-display); font-size:40px; line-height:44px; font-weight:700;">Display 40 · ตัดต่อไว 12,480</div>
+          <div style="font-family:var(--font-display); font-size:28px; line-height:34px; font-weight:700;">Heading XL 28 · ภาพรวมแชนเนล</div>
+          <div style="font-family:var(--font-display); font-size:20px; line-height:28px; font-weight:600;">Heading LG 20 · สตูดิโอแนวตั้ง 9:16</div>
+          <div style="font-size:16px; line-height:24px;">Base 16 · ข้อความหลักภาษาไทยและ English</div>
+          <div style="font-size:14px; line-height:20px;" class="muted">Small 14 · ค่าเริ่มต้นของอินเทอร์เฟซ · Tabular <span class="tabular-nums">1,234,567</span></div>
+          <div style="font-size:12px; line-height:16px; font-weight:500;" class="muted">XS 12 · ป้ายกำกับและคิวเวลา 10:30 UTC+7</div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2>3. Buttons, Segmented Control &amp; Clip Lifecycle Badges</h2>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="row">
+            <button class="btn btn-md btn-pri">สร้างคลิปใหม่</button>
+            <button class="btn btn-md btn-sec">ตั้งค่าช่อง</button>
+            <button class="btn btn-md btn-gho">ดูคิวทั้งหมด</button>
+            <button class="btn btn-md btn-dan">ยกเลิกคิว</button>
+            <button class="btn btn-sm btn-pri" disabled>กำลังเรนเดอร์...</button>
+          </div>
+          <div class="seg">
+            <span>raw (คลิปเดี่ยว)</span>
+            <span class="on">remix (สลับช็อตไว)</span>
+            <span>merge (ต่อคลิป)</span>
+            <span>talk (ตัดช่วงเงียบ)</span>
+          </div>
+          <div class="row">
+            <span class="badge"><span class="dot" style="background:var(--color-text-muted)"></span>plan</span>
+            <span class="badge" style="color:var(--color-accent)"><span class="dot" style="background:var(--color-accent)"></span>producing 68%</span>
+            <span class="badge" style="color:var(--color-warning)"><span class="dot" style="background:var(--color-warning)"></span>review</span>
+            <span class="badge" style="color:var(--color-accent)"><span class="dot" style="background:var(--color-accent)"></span>scheduled</span>
+            <span class="badge" style="color:var(--color-success)"><span class="dot" style="background:var(--color-success)"></span>posted</span>
+            <span class="badge" style="color:var(--color-danger)"><span class="dot" style="background:var(--color-danger)"></span>dropped</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid2">
+      <section class="sec">
+        <h2>4. Inputs, KPI Cards &amp; Claude Quota Meters</h2>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="grid2">
+            <div class="field">
+              <label style="font-size:12px; font-weight:500;">ชื่อแชนเนล</label>
+              <input class="inp" value="รีวิวของใช้ในบ้าน TH" readonly />
+            </div>
+            <div class="field">
+              <label style="font-size:12px; font-weight:500;">รหัสสินค้า (Error state)</label>
+              <input class="inp inp-err" value="bad-id" readonly />
+              <span style="font-size:12px; color:var(--color-danger);">กรุณาระบุรหัสสินค้าให้ถูกต้อง</span>
+            </div>
+          </div>
+          <div class="grid3">
+            <div class="kpi"><div class="muted" style="font-size:12px;">ผู้ติดตามรวม</div><div class="kpi-v tabular-nums">48,920</div></div>
+            <div class="kpi"><div class="muted" style="font-size:12px;">ยอดชม 7 วัน</div><div class="kpi-v tabular-nums">312.4K</div></div>
+            <div class="kpi"><div class="muted" style="font-size:12px;">คลิปพร้อมโพสต์</div><div class="kpi-v tabular-nums" style="color:var(--color-success);">12 / 12</div></div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px;"><span>Claude Code 5-hour window</span><span class="muted tabular-nums">42% · รีเซ็ตใน 2 ชม.</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:42%; background:var(--color-accent);"></div></div>
+            <div style="display:flex; justify-content:space-between; font-size:12px;"><span>Weekly 7-day quota</span><span class="muted tabular-nums" style="color:var(--color-warning);">78%</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:78%; background:var(--color-warning);"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" style="display:flex; gap:24px; align-items:flex-start;">
+        <div>
+          <h2>5. Studio Canvas 9:16</h2>
+          <div class="phone">
+            <div class="phone-safe">
+              <div class="head-pill">จัดระเบียบโต๊ะทำงานใน 10 วิ</div>
+              <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
+                <div style="width:128px; height:128px; border-radius:var(--radius-md); border:1px solid var(--color-border); background:var(--color-surface); display:flex; align-items:center; justify-content:center; color:var(--color-text-muted); font-size:12px;">Product Frame</div>
+                <div class="price-pill"><span style="font-size:12px; text-decoration:line-through; opacity:0.7;">฿390</span><span style="font-size:16px;">฿189</span></div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <div style="font-family:var(--font-display); font-weight:600; color:var(--color-warning);">ซับไทย Kanit ExtraBold</div>
+                <div class="fomo-pill">ส่งฟรีวันนี้ · กดตะกร้าด้านล่าง</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; gap:14px;">
+          <h2>6. Agent Confirmation &amp; Feedback</h2>
+          <div class="confirm-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <code style="font-size:12px;">start_cut (post="queue")</code>
+              <span class="badge" style="color:var(--color-warning); border-color:var(--color-warning);">รอการยืนยัน · 30 นาที</span>
+            </div>
+            <div style="font-size:14px; font-weight:600;">ตัดคลิปใหม่ 3 คลิป และเพิ่มเข้าคิวโพสต์</div>
+            <div class="muted" style="font-size:12px;">บัญชี: ch-home-01 · โหมด remix (12–18 วิ) · ยังไม่โพสต์ทันที</div>
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+              <button class="btn btn-sm btn-sec">ยกเลิกคำสั่ง</button>
+              <button class="btn btn-sm btn-pri">อนุมัติให้ทำรายการ</button>
+            </div>
+          </div>
+          <div class="err-banner">
+            <div>
+              <div style="font-size:13px; font-weight:600;">ไม่สามารถเชื่อมต่อ YouTube OAuth</div>
+              <div class="muted" style="font-size:12px;">Token หมดอายุ — กดเชื่อมต่อใหม่เพื่อโพสต์ต่อ</div>
+            </div>
+            <button class="btn btn-sm btn-dan">ลองใหม่</button>
+          </div>
+          <div class="empty-box">
+            <div style="font-family:var(--font-display); font-weight:600;">ยังไม่มีคลิปในคิวโพสต์</div>
+            <div class="muted" style="font-size:12px; margin-top:4px;">เพิ่มฟุตเทจหรือสั่งตัดผ่าน Studio เพื่อเริ่มต้น</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

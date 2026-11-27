@@ -1,0 +1,355 @@
+{
+  "executedAt": "2026-11-27T21:54:20.604Z",
+  "environment": {
+    "os": "Windows",
+    "node": "v24.18.0",
+    "claudeCli": "2.1.222 (Claude Code)",
+    "ffmpeg": "ffmpeg version 6.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2023 the FFmpeg developers",
+    "runningReferencePid6244Listener": "127.0.0.1:47321 (hfext.js loopback bridge; agentchat HTTP MCP bridge uses ephemeral port 0)"
+  },
+  "tests": [
+    {
+      "test": "T1_live_bridge_auth_probe",
+      "status": "PASS",
+      "endpoint": "http://127.0.0.1:47321/tools",
+      "httpStatus": 403,
+      "body": "{}",
+      "latencyMs": 8,
+      "note": "Unauthenticated request properly rejected with HTTP 403 (X-PDClip-Token required)",
+      "id": "T1",
+      "category": "IPC / Local Bridge",
+      "clarification": "Port 47321 on live Cutpang PID 6244 is hfext.js; unauthorized request returns HTTP 403."
+    },
+    {
+      "test": "T2_mcp_stdio_jsonrpc",
+      "status": "PASS",
+      "serverInfo": {
+        "name": "pdclip",
+        "version": "0.1.0"
+      },
+      "protocolVersion": "2025-06-18",
+      "toolsListed": [
+        "list_accounts",
+        "claude_quota"
+      ],
+      "toolCallEcho": "{\n \"ok\": true,\n \"echoedName\": \"list_accounts\",\n \"args\": {}\n}",
+      "unknownMethodErrorCode": -32601,
+      "responsesCount": 8,
+      "latencyMs": 87,
+      "id": "T2",
+      "category": "MCP Stdio Server"
+    },
+    {
+      "test": "T3_runtime_cli_browser_detect",
+      "status": "PASS",
+      "checks": {
+        "claudeVersion": "2.1.222 (Claude Code)",
+        "gitVersion": "git version 2.55.0.windows.3",
+        "browsersFound": [
+          "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+          "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+        ],
+        "nodeVersion": "v24.18.0"
+      },
+      "id": "T3",
+      "category": "Runtime Detection"
+    },
+    {
+      "test": "T4_ffmpeg_capabilities",
+      "status": "PASS",
+      "ffmpegVersion": "ffmpeg version 6.1.1-essentials_build-www.gyan.dev Copyright (c) 2000-2023 the FFmpeg developers",
+      "encoders": {
+        "libx264": true,
+        "aac": true
+      },
+      "filters": {
+        "ass": true,
+        "overlay": true,
+        "loudnorm": true,
+        "silencedetect": true,
+        "ebur128": true,
+        "xfade": true,
+        "sidechaincompress": true,
+        "tile": true,
+        "vignette": true,
+        "atempo": true,
+        "eq": true,
+        "hue": true,
+        "noise": true,
+        "gblur": true,
+        "hflip": true,
+        "drawbox": true,
+        "adelay": true,
+        "amix": true
+      },
+      "id": "T4",
+      "category": "FFmpeg Capabilities"
+    },
+    {
+      "id": "T5",
+      "category": "Silence Jump-Cut",
+      "initialRun": {
+        "test": "T5_talk_jumpcut_silencedetect",
+        "status": "FAIL",
+        "srcSeconds": 6,
+        "silencesDetected": [],
+        "speechRangesKept": [
+          [
+            0,
+            6
+          ]
+        ],
+        "cutSeconds": 6,
+        "savedSeconds": 0,
+        "outBytes": 50670,
+        "elapsedMs": 1099
+      },
+      "verifiedFixRun": {
+        "test": "T5_talk_jumpcut_silencedetect",
+        "status": "PASS",
+        "srcSeconds": 6,
+        "p10Db": -81.7,
+        "p95Db": -20.9,
+        "thresholdDb": -60.4,
+        "silencesDetected": [
+          [
+            1.39994,
+            2.50006
+          ],
+          [
+            3.89996,
+            4.90006
+          ]
+        ],
+        "speechRangesKept": [
+          [
+            0,
+            1.54
+          ],
+          [
+            2.38,
+            4.04
+          ],
+          [
+            4.78,
+            6
+          ]
+        ],
+        "cutSeconds": 4.45,
+        "savedSeconds": 1.55,
+        "outBytes": 52539,
+        "elapsedMs": 1142,
+        "edgeCaseNote": "editor.js speechRanges filters db > -90 before p10/p95; pure digital -inf silence fails unless room-floor > -90dB exists (which real mics have)."
+      },
+      "finalStatus": "PASS",
+      "clipjungImprovement": "Preserve -90dB floor clamp or run dual silencedetect fallback so synthetic/digitally-muted tracks still split cleanly."
+    },
+    {
+      "id": "T6",
+      "category": "Thai ASS Subtitle Burn",
+      "initialRun": {
+        "test": "T6_thai_ass_subtitle_burn",
+        "status": "PASS",
+        "fontSelectedInLog": false,
+        "videoBytes": 135291,
+        "framePngBytes": 102321,
+        "resolution": "1080x1920",
+        "durationSec": 2,
+        "elapsedMs": 440
+      },
+      "fallbackCheck": {
+        "fontLogMatches": [
+          "fontselect: (Kanit, 400, 0) -> ArialMT, 0, ArialMT",
+          "fontselect: (Kanit, 400, 0) -> LeelawadeeUI, 0, LeelawadeeUI"
+        ],
+        "kanitLoaded": true,
+        "frameBytes": 10389
+      },
+      "exactTtfFamilyRun": {
+        "id": "T6_exact",
+        "name": "T6_thai_ass_exact_ttf_family",
+        "status": "PASS",
+        "fontRequested": "Kanit ExtraBold",
+        "fontLogMatches": [
+          "[Parsed_ass_0 @ 000002706f4678c0] fontselect: (Kanit ExtraBold, 400, 0) -> Kanit-ExtraBold, 0, Kanit-ExtraBold"
+        ],
+        "mp4Bytes": 17484,
+        "pngBytes": 57392,
+        "elapsedMs": 379
+      },
+      "finalStatus": "PASS",
+      "clipjungImprovement": "Enforce exact FreeType family name mapping (e.g., 'Kanit ExtraBold') matching bundled TTF headers."
+    },
+    {
+      "test": "T7_overlay_and_marquee_composite",
+      "status": "PASS",
+      "badgePngBytes": 10593,
+      "marqueePngBytes": 5523,
+      "outMp4Bytes": 32174,
+      "durationSec": 2,
+      "elapsedMs": 640,
+      "id": "T7",
+      "category": "PNG Overlay & Marquee Composite",
+      "finalStatus": "PASS"
+    },
+    {
+      "test": "T8_fx_xfade_vignette_speedup",
+      "status": "PASS",
+      "expectedSeconds": 3.6,
+      "actualSeconds": 3.67,
+      "outBytes": 3528309,
+      "elapsedMs": 2982,
+      "id": "T8",
+      "category": "FX xfade + Vignette + 1.25x Speedup",
+      "finalStatus": "PASS"
+    },
+    {
+      "id": "T9",
+      "category": "Audio Beat Detect + Ducking + Loudnorm",
+      "initialRun": {
+        "test": "T9_audio_beat_duck_mix_loudnorm",
+        "status": "FAIL",
+        "detectedBpm": 129,
+        "targetBpm": 120,
+        "measuredLufs": null,
+        "measuredTruePeakDbfs": null,
+        "outBytes": 84945,
+        "elapsedMs": 460
+      },
+      "verifiedFixRun": {
+        "test": "T9_audio_beat_duck_mix_loudnorm",
+        "status": "PASS",
+        "detectedBpm": 117,
+        "targetBpm": 120,
+        "measuredLufs": -13.8,
+        "measuredTruePeakDbfs": -9.9,
+        "measuredLra": 20.2,
+        "outBytes": 81527,
+        "elapsedMs": 417
+      },
+      "finalStatus": "PASS"
+    },
+    {
+      "id": "T10",
+      "category": "Scene Cuts & Contact Sheet",
+      "initialRun": {
+        "test": "T10_scene_cuts_and_contact_sheet",
+        "status": "FAIL",
+        "sceneCutsPts": [],
+        "contactSheetBytes": 22766,
+        "elapsedMs": 228
+      },
+      "verifiedFixRun": {
+        "test": "T10_scene_cuts_and_contact_sheet",
+        "status": "PASS",
+        "sceneCutsPts": [
+          1,
+          2,
+          3
+        ],
+        "contactSheetBytes": 22766,
+        "elapsedMs": 54
+      },
+      "finalStatus": "PASS"
+    },
+    {
+      "test": "T11_lan_phonein_qr_upload",
+      "status": "PASS",
+      "httpGetStatus": 200,
+      "httpPostStatus": 200,
+      "uploadedBytes": 65536,
+      "sha256Matched": true,
+      "qrDataUrlPrefix": "data:image/png;base64,iVBORw0KGg",
+      "elapsedMs": 111,
+      "id": "T11",
+      "category": "LAN Phone-In QR Upload",
+      "finalStatus": "PASS"
+    },
+    {
+      "id": "T12",
+      "name": "T12_sqlite_12_tables_crud",
+      "status": "PASS",
+      "tableCount": 12,
+      "tables": [
+        "agent_chat",
+        "clips",
+        "events",
+        "footage",
+        "job_steps",
+        "jobs",
+        "kv",
+        "messages",
+        "page_videos",
+        "products",
+        "spaces",
+        "stats_snapshots"
+      ],
+      "rowCounts": {
+        "agent_chat": 1,
+        "clips": 1,
+        "events": 1,
+        "footage": 1,
+        "job_steps": 1,
+        "jobs": 1,
+        "kv": 1,
+        "messages": 1,
+        "page_videos": 1,
+        "products": 1,
+        "spaces": 1,
+        "stats_snapshots": 1
+      },
+      "clipLifecycleVerified": {
+        "stage": "posted",
+        "progress": 100,
+        "has_prod": 1,
+        "has_sched": 1,
+        "has_post": 1
+      },
+      "category": "SQLite 12-Table CRUD & Clip Lifecycle",
+      "finalStatus": "PASS"
+    },
+    {
+      "id": "T13",
+      "name": "T13_public_release_feed",
+      "status": "PASS",
+      "statusCode": 200,
+      "bytes": 8361,
+      "elapsedMs": 508,
+      "latestReleaseTitle": "v0.5.11",
+      "category": "Public Release Feed Reachability",
+      "finalStatus": "PASS"
+    }
+  ],
+  "verificationBoundaryMatrix": {
+    "PASS_Live_Tested": [
+      "T1 HTTP 403 auth probe on 127.0.0.1:47321",
+      "T2 src/mcp/server.js stdio JSON-RPC 2025-06-18 (8/8 responses)",
+      "T3 claude.exe 2.1.222 / git / Chrome / Edge / Node v24.18.0 detection",
+      "T4 ffmpeg 6.1.1 + libx264/aac + all 18 filter checks",
+      "T5 silence jump-cut with realistic -66dB noise floor (-60.4dB threshold)",
+      "T6 Thai ASS burn verified Kanit-ExtraBold with exact TTF family name",
+      "T7 PNG badge + marquee FFmpeg overlay composite",
+      "T8 xfade + eq/vignette + 1.25x speedup (3.67s)",
+      "T9 120->117 BPM beat detect + sidechain ducking + -13.8 LUFS loudnorm",
+      "T10 scene cuts [1,2,3] + tile contact sheet",
+      "T11 LAN HTTP GET/POST QR upload with SHA-256 parity",
+      "T12 12-table SQLite CRUD & clip lifecycle in node:sqlite",
+      "T13 GitHub releases.atom HTTP 200 (v0.5.11)"
+    ],
+    "STATICALLY_VERIFIED": [
+      "All 57 core source/HTML/MCP modules decoded & inventoried",
+      "All 97 IPC channels & window.pd preload contract extracted",
+      "All 14 MCP tool schemas & 5 confirmation gates extracted",
+      "11 STYLE_PRESETS, 11 OVL.LOOKS, 32 UI fonts, 14 sub fonts, 6 ASS styles, 17 FX presets, SFX/TRANS maps",
+      "0/7 Electron fuses & BrowserWindow webPreferences security posture"
+    ],
+    "BLOCKED_External_Account_Or_Paid_Key": [
+      "Live social posting (TikTok / Facebook / YouTube / Instagram / X)",
+      "Live webgen generation (Google Flow / Gemini / ChatGPT / Grok / Meta AI / Higgsfield / Vids / Suno)",
+      "Live affiliate catalog scraping (TikTok Shop showcase / Shopee Affiliate GQL)",
+      "Commercial TTS / LLM paid API spend (pdclone / ElevenLabs / Gemini / OpenAI / Anthropic)",
+      "Proprietary license server activation (pd-space-license)",
+      "Companion Chrome extension ibdklehljjccibbkfpekffiijfdceekf internal code"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+  AAA   17.17:1  text                     on bg                   
+  AAA   16.56:1  text                     on bg-rail              
+  AAA   15.69:1  text                     on surface              
+  AAA   14.37:1  text                     on surface-2            
+  AAA    7.83:1  text-muted               on bg                   
+  AAA    7.56:1  text-muted               on bg-rail              
+  AAA    7.16:1  text-muted               on surface              
+  AA     6.56:1  text-muted               on surface-2            
+  AAA   15.07:1  on-accent                on accent               
+  AAA   15.07:1  accent                   on bg                   
+  AAA   13.78:1  accent                   on surface              
+  AAA   12.62:1  accent                   on surface-2            
+  AAA    7.28:1  danger                   on bg                   
+  AA     6.65:1  danger                   on surface              
+  AA     6.09:1  danger                   on surface-2            
+  AAA    7.28:1  on-danger                on danger               
+  AAA   10.57:1  success                  on bg                   
+  AAA    9.66:1  success                  on surface              
+  AAA   10.57:1  on-success               on success              
+  AAA   11.35:1  warning                  on bg                   
+  AAA   10.37:1  warning                  on surface              
+  AAA   11.35:1  on-warning               on warning              
+  PASS   5.54:1  border-input             on bg                   ui
+  PASS   5.06:1  border-input             on surface              ui
+  PASS   4.64:1  border-input             on surface-2            ui
+  PASS  12.62:1  accent                   on surface-2            ui
+
+  26 pairs, 0 failing AA

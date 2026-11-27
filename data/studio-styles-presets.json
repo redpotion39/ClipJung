@@ -1,0 +1,1533 @@
+{
+  "version": "1.0.0-cleanroom",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "aspectRatio": "9:16"
+  },
+  "stylePresetCount": 11,
+  "stylePresets": [
+    {
+      "id": "beauty",
+      "displayNameTh": "ความงาม",
+      "layoutSummaryTh": "พาดหัวขาวขอบดำ คำเด่นชมพูพาสเทล · ภาพสินค้ากรอบมนกลางจอ",
+      "icon": "💄",
+      "cleanRoomCreativeIntent": "Lead with close-up texture or before/after skin demonstration; keep creator talking-head primary when present with 1.5-2s product B-roll cutaways; bright soft tone; result-focused non-medical claims.",
+      "layers": {
+        "head": true,
+        "prod": true,
+        "price": true,
+        "fomo": true
+      },
+      "filter": {
+        "bright": 4,
+        "contrast": 2,
+        "sat": 8
+      },
+      "layout": {
+        "head": {
+          "font": "K",
+          "color": "#ffffff",
+          "stroke": 9,
+          "strokeColor": "#1a1a1a",
+          "accent": "#ffb3cf",
+          "accentText": "#5a0a2e",
+          "y": 11,
+          "size": 90
+        },
+        "prod": {
+          "y": 31,
+          "w": 42,
+          "radius": 60
+        },
+        "price": {
+          "bg": "#ff5c9b",
+          "x": 80,
+          "y": 50
+        },
+        "fomo": {
+          "bg": "#ffffff",
+          "bgA": 88,
+          "color": "#3a1020",
+          "accent": "#ff2d78",
+          "y": 82
+        }
+      },
+      "recommendedSfx": [
+        "sparkle2",
+        "chime",
+        "shimmer"
+      ],
+      "recommendedTransitions": [
+        "whoosh-soft",
+        "swish"
+      ]
+    },
+    {
+      "id": "home",
+      "displayNameTh": "ของใช้ในบ้าน",
+      "layoutSummaryTh": "ตัวใหญ่อ่านง่าย คำเด่นเหลือง · ป้ายราคาแดงมุมขวา",
+      "icon": "🏠",
+      "cleanRoomCreativeIntent": "Open on relatable household mess/problem shot, cut quickly (2-3s cadence) to hands-on demo solving it with clear before/after contrast.",
+      "layers": {
+        "head": true,
+        "prod": true,
+        "price": true,
+        "fomo": true
+      },
+      "filter": {
+        "bright": 3,
+        "contrast": 4,
+        "sat": 4
+      },
+      "layout": {
+        "head": {
+          "font": "K",
+          "size": 96,
+          "accent": "#ffe600",
+          "accentText": "#111111",
+          "y": 12
+        },
+        "price": {
+          "bg": "#ff3b30",
+          "x": 80,
+          "y": 46,
+          "rot": 5
+        },
+        "fomo": {
+          "bg": "#000000",
+          "bgA": 70,
+          "accent": "#ffe600"
+        }
+      },
+      "recommendedSfx": [
+        "pop1",
+        "snap",
+        "ding-up"
+      ],
+      "recommendedTransitions": [
+        "swish",
+        "click2"
+      ]
+    },
+    {
+      "id": "gadget",
+      "displayNameTh": "IT / แกดเจ็ต",
+      "layoutSummaryTh": "ฟอนต์ Chakra Petch โทนฟ้า · ป้ายราคาฟ้าเอียง",
+      "icon": "🎧",
+      "cleanRoomCreativeIntent": "Open on most visible active hardware feature (LEDs, fast charge, output); crisp close-ups skipping shaky frames; spec-tag headline style.",
+      "layers": {
+        "head": true,
+        "prod": true,
+        "price": true,
+        "fomo": true
+      },
+      "filter": {
+        "contrast": 8,
+        "sat": 2
+      },
+      "layout": {
+        "head": {
+          "font": "C",
+          "size": 88,
+          "color": "#ffffff",
+          "stroke": 8,
+          "strokeColor": "#001a33",
+          "accent": "#2f9bff",
+          "accentText": "#ffffff",
+          "y": 11
+        },
+        "prod": {
+          "radius": 28,
+          "y": 30
+        },
+        "price": {
+          "font": "C",
+          "bg": "#2f9bff",
+          "rot": -6,
+          "x": 80,
+          "y": 50
+        },
+        "fomo": {
+          "font": "C",
+          "bg": "#001a33",
+          "bgA": 80,
+          "accent": "#5cb0ff"
+        }
+      },
+      "recommendedSfx": [
+        "click1",
+        "glitch",
+        "whoosh"
+      ],
+      "recommendedTransitions": [
+        "whoosh",
+        "click1",
+        "whip"
+      ]
+    },
+    {
+      "id": "noface",
+      "displayNameTh": "ไม่ออกกล้อง",
+      "layoutSummaryTh": "โชว์แต่สินค้า · ภาพสินค้าใหญ่ ข้อความกลางจอ",
+      "icon": "📦",
+      "cleanRoomCreativeIntent": "POV hands-only or pure product beauty shots with close-up detail, steady camera movement, and high readability bold headlines.",
+      "layers": {
+        "head": true,
+        "prod": true,
+        "price": true,
+        "fomo": true
+      },
+      "filter": {
+        "bright": 2,
+        "sat": 6
+      },
+      "layout": {
+        "head": {
+          "font": "PR",
+          "size": 84,
+          "y": 44,
+          "accent": "#ffe600"
+        },
+        "prod": {
+          "y": 22,
+          "w": 52
+        },
+        "price": {
+          "x": 76,
+          "y": 60
+        },
+        "fomo": {
+          "y": 84
+        }
+      },
+      "recommendedSfx": [
+        "whoosh-soft",
+        "pop2",
+        "chime"
+      ],
+      "recommendedTransitions": [
+        "whoosh-soft",
+        "swish"
+      ]
+    },
+    {
+      "id": "talk",
+      "displayNameTh": "พูดหน้ากล้อง",
+      "layoutSummaryTh": "เว้นหน้าคน · พาดหัวบนสุด เล็กลง · ไม่มีภาพสินค้าทับหน้า",
+      "icon": "🗣️",
+      "cleanRoomCreativeIntent": "Creator portrait centered in middle band leaving top headline zone and bottom pill/subtitle zone unobstructed.",
+      "layers": {
+        "head": true,
+        "prod": false,
+        "price": true,
+        "fomo": true
+      },
+      "filter": {
+        "bright": 3
+      },
+      "layout": {
+        "head": {
+          "size": 78,
+          "y": 9,
+          "w": 92
+        },
+        "price": {
+          "x": 82,
+          "y": 64,
+          "size": 70
+        },
+        "fomo": {
+          "y": 83,
+          "size": 50
+        }
+      },
+      "recommendedSfx": [
+        "pop1",
+        "ding-up",
+        "boing"
+      ],
+      "recommendedTransitions": [
+        "swish",
+        "click2"
+      ]
+    },
+    {
+      "id": "influ",
+      "displayNameTh": "อินฟลูรีวิว / วล็อก",
+      "layoutSummaryTh": "คนรีวิวพูดเอง ถือกล้องเดินเล่า · ตัวหนังสือน้อย ไม่ทับหน้า · ดูเป็นรีวิวจริง",
+      "icon": null,
+      "cleanRoomCreativeIntent": "Dynamic lifestyle vlog rhythm with fast first-3s hook cut and energetic accent badge framing.",
+      "layers": {
+        "head": true,
+        "prod": false,
+        "price": false,
+        "fomo": true
+      },
+      "filter": {
+        "bright": 3,
+        "sat": 4
+      },
+      "layout": {
+        "head": {
+          "font": "PR",
+          "size": 72,
+          "y": 8,
+          "w": 90,
+          "accent": "#ff7ac8",
+          "accentText": "#ffffff"
+        },
+        "fomo": {
+          "y": 86,
+          "size": 46,
+          "bg": "#000000",
+          "bgA": 50,
+          "accent": "#ff7ac8"
+        }
+      },
+      "recommendedSfx": [
+        "pop1",
+        "sparkle2",
+        "ding-up"
+      ],
+      "recommendedTransitions": [
+        "swish",
+        "whoosh-soft"
+      ]
+    },
+    {
+      "id": "food",
+      "displayNameTh": "อาหาร / ขนม",
+      "layoutSummaryTh": "Mitr อุ่น ๆ คำเด่นส้ม · สีสดขึ้น",
+      "icon": "🍜",
+      "cleanRoomCreativeIntent": "Macro texture/pour/steam opening shot with warm appetizing color boost and punchy yellow/red emphasis accents.",
+      "layers": {
+        "head": true,
+        "prod": true,
+        "price": true,
+        "fomo": true
+      },
+      "filter": {
+        "bright": 3,
+        "contrast": 4,
+        "sat": 18
+      },
+      "layout": {
+        "head": {
+          "font": "M",
+          "accent": "#ff8a3d",
+          "accentText": "#ffffff",
+          "size": 92
+        },
+        "price": {
+          "bg": "#ff8a3d"
+        },
+        "fomo": {
+          "accent": "#ffb37a",
+          "bg": "#2a1406",
+          "bgA": 75
+        }
+      },
+      "recommendedSfx": [
+        "bubble",
+        "pop1",
+        "ding-up"
+      ],
+      "recommendedTransitions": [
+        "swish",
+        "whoosh-soft"
+      ]
+    },
+    {
+      "id": "pet",
+      "displayNameTh": "สัตว์เลี้ยง",
+      "layoutSummaryTh": "Bai Jamjuree น่ารัก คำเด่นเขียวมิ้นต์",
+      "icon": "🐾",
+      "cleanRoomCreativeIntent": "Eye-level pet reaction hook in opening frames paired with soft playful rounded typography and friendly badge colors.",
+      "layers": {
+        "head": true,
+        "prod": true,
+        "price": true,
+        "fomo": true
+      },
+      "filter": {
+        "bright": 5,
+        "sat": 10
+      },
+      "layout": {
+        "head": {
+          "font": "B",
+          "accent": "#7ee0c3",
+          "accentText": "#063d2e",
+          "size": 90
+        },
+        "prod": {
+          "radius": 120
+        },
+        "price": {
+          "bg": "#20b98a",
+          "rot": 8
+        },
+        "fomo": {
+          "bg": "#ffffff",
+          "bgA": 90,
+          "color": "#063d2e",
+          "accent": "#20b98a"
+        }
+      },
+      "recommendedSfx": [
+        "boing",
+        "bubble",
+        "sparkle2"
+      ],
+      "recommendedTransitions": [
+        "swish",
+        "whoosh-soft"
+      ]
+    },
+    {
+      "id": "fashion",
+      "displayNameTh": "แฟชั่น",
+      "layoutSummaryTh": "Prompt เรียบหรู ขาว-ดำ · ไม่มีป้ายราคา",
+      "icon": "👗",
+      "cleanRoomCreativeIntent": "Full-outfit movement/fit transition opening shot with clean editorial frame margins and high-contrast lower callout.",
+      "layers": {
+        "head": true,
+        "prod": false,
+        "price": false,
+        "fomo": true
+      },
+      "filter": {
+        "contrast": 6,
+        "sat": -6
+      },
+      "layout": {
+        "head": {
+          "font": "PR",
+          "size": 80,
+          "stroke": 0,
+          "color": "#ffffff",
+          "accent": "#000000",
+          "accentText": "#ffffff",
+          "y": 10
+        },
+        "fomo": {
+          "bg": "#000000",
+          "bgA": 55,
+          "accent": "#ffffff",
+          "y": 86
+        }
+      },
+      "recommendedSfx": [
+        "camera",
+        "whip",
+        "shimmer"
+      ],
+      "recommendedTransitions": [
+        "whip",
+        "camera",
+        "swish"
+      ]
+    },
+    {
+      "id": "edu",
+      "displayNameTh": "สาระ / ความรู้",
+      "layoutSummaryTh": "Sarabun อ่านง่าย พื้นการ์ดขาว · ไม่มีภาพสินค้า",
+      "icon": "📚",
+      "cleanRoomCreativeIntent": "Clear structured teaching layout with high-legibility header contrast band and calm rhythmic pacing.",
+      "layers": {
+        "head": true,
+        "prod": false,
+        "price": false,
+        "fomo": true
+      },
+      "filter": {},
+      "layout": {
+        "head": {
+          "font": "S",
+          "size": 82,
+          "color": "#111111",
+          "stroke": 0,
+          "accent": "#ffe600",
+          "accentText": "#111111",
+          "y": 14
+        },
+        "fomo": {
+          "font": "S",
+          "bg": "#ffffff",
+          "bgA": 92,
+          "color": "#111111",
+          "accent": "#d10f4f",
+          "y": 80
+        }
+      },
+      "recommendedSfx": [
+        "ding-up",
+        "click2",
+        "whoosh-soft"
+      ],
+      "recommendedTransitions": [
+        "whoosh-soft",
+        "click2"
+      ]
+    },
+    {
+      "id": "sale",
+      "displayNameTh": "ลดราคาแรง",
+      "layoutSummaryTh": "ป้ายราคาใหญ่กลางจอ แดง-เหลือง · เร่งซื้อ",
+      "icon": "🔥",
+      "cleanRoomCreativeIntent": "Urgency-first discount layout featuring bold price strikethrough badge and high-contrast warning/FOMO bar.",
+      "layers": {
+        "head": true,
+        "prod": true,
+        "price": true,
+        "fomo": true
+      },
+      "filter": {
+        "contrast": 6,
+        "sat": 12
+      },
+      "layout": {
+        "head": {
+          "size": 100,
+          "accent": "#ff2d2d",
+          "accentText": "#ffffff",
+          "y": 10
+        },
+        "prod": {
+          "y": 30,
+          "w": 38
+        },
+        "price": {
+          "x": 50,
+          "y": 55,
+          "size": 120,
+          "bg": "#ffe600",
+          "color": "#c4001d",
+          "rot": -4
+        },
+        "fomo": {
+          "bg": "#c4001d",
+          "bgA": 90,
+          "accent": "#ffe600",
+          "y": 82
+        }
+      },
+      "recommendedSfx": [
+        "cash",
+        "ding-up",
+        "whip"
+      ],
+      "recommendedTransitions": [
+        "whip",
+        "whoosh"
+      ]
+    }
+  ],
+  "overlayLooksCount": 11,
+  "overlayLooks": {
+    "classic": {
+      "name": "แถบคำเด่น",
+      "set": {
+        "stroke": 10,
+        "color": "#ffffff",
+        "strokeColor": "#000000",
+        "accent": "#ffe600",
+        "accentText": "#111111",
+        "shadow": false
+      }
+    },
+    "sub": {
+      "name": "หัวใหญ่ + บรรทัดรอง",
+      "set": {
+        "stroke": 10,
+        "color": "#ffffff",
+        "strokeColor": "#000000",
+        "accent": "#ff2d78",
+        "accentText": "#ff2d78",
+        "shadow": false,
+        "emoji": "⛔"
+      }
+    },
+    "two": {
+      "name": "สองบรรทัด เน้นล่าง",
+      "set": {
+        "stroke": 12,
+        "color": "#ffffff",
+        "strokeColor": "#000000",
+        "accent": "#ffe600",
+        "shadow": false
+      }
+    },
+    "box": {
+      "name": "กล่องสี",
+      "set": {
+        "stroke": 0,
+        "color": "#ffffff",
+        "accent": "#ff2d78",
+        "accentText": "#ffe600",
+        "shadow": false
+      }
+    },
+    "tape": {
+      "name": "แถบดำโปร่ง",
+      "set": {
+        "stroke": 0,
+        "color": "#ffffff",
+        "accent": "#ffe600",
+        "shadow": false
+      }
+    },
+    "bubble": {
+      "name": "บับเบิลขาว",
+      "set": {
+        "stroke": 0,
+        "color": "#111111",
+        "accent": "#ff2d78",
+        "shadow": false
+      }
+    },
+    "sticker": {
+      "name": "สติกเกอร์",
+      "set": {
+        "stroke": 16,
+        "color": "#ffffff",
+        "strokeColor": "#ff2d78",
+        "accent": "#ffe600",
+        "accentText": "#ffe600",
+        "shadow": true
+      }
+    },
+    "glow": {
+      "name": "นีออนเรือง",
+      "set": {
+        "stroke": 0,
+        "color": "#ffffff",
+        "accent": "#2ff3ff",
+        "shadow": false
+      }
+    },
+    "gold": {
+      "name": "ทองหรู",
+      "set": {
+        "stroke": 8,
+        "color": "#fff3c4",
+        "strokeColor": "#3a2200",
+        "accent": "#ffcc33",
+        "shadow": false
+      }
+    },
+    "plain": {
+      "name": "ข้อความธรรมดา (แบบ TikTok)",
+      "set": {
+        "stroke": 5,
+        "color": "#ffffff",
+        "strokeColor": "#000000",
+        "accent": "#ffe600",
+        "accentText": "#ffe600",
+        "shadow": false
+      }
+    },
+    "news": {
+      "name": "ป้ายข่าวด่วน",
+      "set": {
+        "stroke": 0,
+        "color": "#ffffff",
+        "accent": "#e11d2e",
+        "accentText": "#ffffff",
+        "shadow": false
+      }
+    }
+  },
+  "uiWebFontCount": 32,
+  "uiWebFonts": {
+    "K": {
+      "name": "Kanit",
+      "files": [
+        [
+          600,
+          "kanit-%s-600"
+        ],
+        [
+          700,
+          "kanit-%s-700"
+        ],
+        [
+          800,
+          "kanit-%s-800"
+        ]
+      ]
+    },
+    "PR": {
+      "name": "Prompt",
+      "files": [
+        [
+          700,
+          "prompt-%s-700"
+        ]
+      ]
+    },
+    "M": {
+      "name": "Mitr",
+      "files": [
+        [
+          700,
+          "mitr-%s-700"
+        ]
+      ]
+    },
+    "C": {
+      "name": "Chakra Petch",
+      "files": [
+        [
+          700,
+          "chakra-petch-%s-700"
+        ]
+      ]
+    },
+    "B": {
+      "name": "Bai Jamjuree",
+      "files": [
+        [
+          700,
+          "bai-jamjuree-%s-700"
+        ]
+      ]
+    },
+    "S": {
+      "name": "Sarabun",
+      "files": [
+        [
+          700,
+          "sarabun-%s-700"
+        ]
+      ]
+    },
+    "P": {
+      "name": "IBM Plex Thai",
+      "files": [
+        [
+          500,
+          "ibm-plex-sans-thai-%s-500"
+        ],
+        [
+          600,
+          "ibm-plex-sans-thai-%s-600"
+        ],
+        [
+          700,
+          "ibm-plex-sans-thai-%s-700"
+        ]
+      ]
+    },
+    "AN": {
+      "name": "Anuphan",
+      "files": [
+        [
+          700,
+          "anuphan-%s-700"
+        ]
+      ]
+    },
+    "AT": {
+      "name": "Athiti",
+      "files": [
+        [
+          700,
+          "athiti-%s-700"
+        ]
+      ]
+    },
+    "CH": {
+      "name": "Charm",
+      "files": [
+        [
+          700,
+          "charm-%s-700"
+        ]
+      ]
+    },
+    "CM": {
+      "name": "Charmonman",
+      "files": [
+        [
+          700,
+          "charmonman-%s-700"
+        ]
+      ]
+    },
+    "CB": {
+      "name": "Chonburi",
+      "files": [
+        [
+          400,
+          "chonburi-%s-400"
+        ]
+      ]
+    },
+    "FK": {
+      "name": "Fahkwang",
+      "files": [
+        [
+          700,
+          "fahkwang-%s-700"
+        ]
+      ]
+    },
+    "IT": {
+      "name": "Itim",
+      "files": [
+        [
+          400,
+          "itim-%s-400"
+        ]
+      ]
+    },
+    "K2": {
+      "name": "K2D",
+      "files": [
+        [
+          700,
+          "k2d-%s-700"
+        ]
+      ]
+    },
+    "KD": {
+      "name": "Kodchasan",
+      "files": [
+        [
+          700,
+          "kodchasan-%s-700"
+        ]
+      ]
+    },
+    "KH": {
+      "name": "KoHo",
+      "files": [
+        [
+          700,
+          "koho-%s-700"
+        ]
+      ]
+    },
+    "KR": {
+      "name": "Krub",
+      "files": [
+        [
+          700,
+          "krub-%s-700"
+        ]
+      ]
+    },
+    "MT": {
+      "name": "Maitree",
+      "files": [
+        [
+          700,
+          "maitree-%s-700"
+        ]
+      ]
+    },
+    "ML": {
+      "name": "Mali",
+      "files": [
+        [
+          700,
+          "mali-%s-700"
+        ]
+      ]
+    },
+    "NR": {
+      "name": "Niramit",
+      "files": [
+        [
+          700,
+          "niramit-%s-700"
+        ]
+      ]
+    },
+    "NT": {
+      "name": "Noto Sans Thai",
+      "files": [
+        [
+          700,
+          "noto-sans-thai-%s-700"
+        ]
+      ]
+    },
+    "NL": {
+      "name": "Noto Sans Thai Looped",
+      "files": [
+        [
+          700,
+          "noto-sans-thai-looped-%s-700"
+        ]
+      ]
+    },
+    "NS": {
+      "name": "Noto Serif Thai",
+      "files": [
+        [
+          700,
+          "noto-serif-thai-%s-700"
+        ]
+      ]
+    },
+    "PY": {
+      "name": "Pattaya",
+      "files": [
+        [
+          400,
+          "pattaya-%s-400"
+        ]
+      ]
+    },
+    "PP": {
+      "name": "Playpen Sans Thai",
+      "files": [
+        [
+          700,
+          "playpen-sans-thai-%s-700"
+        ]
+      ]
+    },
+    "PD": {
+      "name": "Pridi",
+      "files": [
+        [
+          700,
+          "pridi-%s-700"
+        ]
+      ]
+    },
+    "SR": {
+      "name": "Sriracha",
+      "files": [
+        [
+          400,
+          "sriracha-%s-400"
+        ]
+      ]
+    },
+    "SS": {
+      "name": "Srisakdi",
+      "files": [
+        [
+          700,
+          "srisakdi-%s-700"
+        ]
+      ]
+    },
+    "TV": {
+      "name": "Taviraj",
+      "files": [
+        [
+          700,
+          "taviraj-%s-700"
+        ]
+      ]
+    },
+    "TH": {
+      "name": "Thasadith",
+      "files": [
+        [
+          700,
+          "thasadith-%s-700"
+        ]
+      ]
+    },
+    "TR": {
+      "name": "Trirong",
+      "files": [
+        [
+          700,
+          "trirong-%s-700"
+        ]
+      ]
+    }
+  },
+  "subtitleAssFontCount": 14,
+  "subtitleAssFonts": {
+    "kanit": {
+      "name": "Kanit ExtraBold",
+      "k": 1.58,
+      "bold": 0
+    },
+    "mitr": {
+      "name": "Mitr",
+      "k": 1.57,
+      "bold": -1
+    },
+    "prompt": {
+      "name": "Prompt",
+      "k": 1.512,
+      "bold": -1
+    },
+    "sriracha": {
+      "name": "Sriracha",
+      "k": 1.77,
+      "bold": 0
+    },
+    "pattaya": {
+      "name": "Pattaya",
+      "k": 1.388,
+      "bold": 0
+    },
+    "chonburi": {
+      "name": "Chonburi",
+      "k": 1.2,
+      "bold": 0
+    },
+    "itim": {
+      "name": "Itim",
+      "k": 1.2,
+      "bold": 0
+    },
+    "mali": {
+      "name": "Mali",
+      "k": 2.122,
+      "bold": -1
+    },
+    "chakra": {
+      "name": "Chakra Petch",
+      "k": 1.814,
+      "bold": -1
+    },
+    "bai": {
+      "name": "Bai Jamjuree",
+      "k": 1.786,
+      "bold": -1
+    },
+    "kodchasan": {
+      "name": "Kodchasan",
+      "k": 1.788,
+      "bold": -1
+    },
+    "athiti": {
+      "name": "Athiti",
+      "k": 1.6,
+      "bold": -1
+    },
+    "sarabun": {
+      "name": "Sarabun ExtraBold",
+      "k": 1.853,
+      "bold": 0
+    },
+    "charm": {
+      "name": "Charm",
+      "k": 2.353,
+      "bold": -1
+    }
+  },
+  "subtitleAssStyleCount": 6,
+  "subtitleAssStyles": {
+    "yellow": {
+      "name": "เหลืองขอบดำ",
+      "primary": "&H0000E6FF",
+      "outline": "&H00000000",
+      "back": "&H80000000",
+      "border": 1,
+      "ow": 7,
+      "shadow": 0
+    },
+    "white": {
+      "name": "ขาวขอบดำ",
+      "primary": "&H00FFFFFF",
+      "outline": "&H00000000",
+      "back": "&H80000000",
+      "border": 1,
+      "ow": 7,
+      "shadow": 0
+    },
+    "redbox": {
+      "name": "กล่องแดง",
+      "primary": "&H00FFFFFF",
+      "outline": "&H002A1DE1",
+      "back": "&H002A1DE1",
+      "border": 3,
+      "ow": 10,
+      "shadow": 0
+    },
+    "blackbox": {
+      "name": "กล่องดำ",
+      "primary": "&H00FFFFFF",
+      "outline": "&H64000000",
+      "back": "&H64000000",
+      "border": 3,
+      "ow": 10,
+      "shadow": 0
+    },
+    "pink": {
+      "name": "ชมพูขอบขาว",
+      "primary": "&H00782DFF",
+      "outline": "&H00FFFFFF",
+      "back": "&H80000000",
+      "border": 1,
+      "ow": 6,
+      "shadow": 0
+    },
+    "gold": {
+      "name": "ทองพรีเมียม",
+      "primary": "&H0042C8F5",
+      "outline": "&H00101010",
+      "back": "&H80000000",
+      "border": 1,
+      "ow": 5,
+      "shadow": 2
+    }
+  },
+  "subtitleAnimations": [
+    "none",
+    "fade",
+    "slide",
+    "pop"
+  ],
+  "overlayEffects": [
+    {
+      "id": "shake",
+      "nameTh": "สั่น",
+      "descTh": "จอสั่นตอนฮุก/จุดเด่น"
+    },
+    {
+      "id": "flash",
+      "nameTh": "แฟลชขาว",
+      "descTh": "วาบขาวตอนเปิดคลิป/เปลี่ยนจังหวะ"
+    },
+    {
+      "id": "zoom",
+      "nameTh": "ซูมเร็ว",
+      "descTh": "ซูมเข้าแรง ๆ ตอนจุดเด่น"
+    },
+    {
+      "id": "capsule",
+      "nameTh": "ซับแคปซูล",
+      "descTh": "ซับมีกล่องพื้นหลังมน"
+    },
+    {
+      "id": "price",
+      "nameTh": "ราคาขีดฆ่า",
+      "descTh": "ราคาเต็มขีดฆ่า + ราคาขายเด้งกลางจอ"
+    },
+    {
+      "id": "marquee",
+      "nameTh": "ป้ายวิ่ง",
+      "descTh": "แถบข้อความวิ่งด้านบน"
+    }
+  ],
+  "emojiStickerCategories": {
+    "face": {
+      "labelTh": "หน้า",
+      "tokens": [
+        "😍",
+        "🤩",
+        "🤯",
+        "😱",
+        "😂"
+      ]
+    },
+    "heart": {
+      "labelTh": "หัวใจ",
+      "tokens": [
+        "💛",
+        "💖",
+        "🥰",
+        "❤️",
+        "🌹"
+      ]
+    },
+    "hype": {
+      "labelTh": "ปัง",
+      "tokens": [
+        "✨",
+        "🔥",
+        "💥",
+        "💯",
+        "⚡"
+      ]
+    },
+    "money": {
+      "labelTh": "เงิน ราคา",
+      "tokens": [
+        "💰",
+        "💸",
+        "🏷️",
+        "💳",
+        "🛒"
+      ]
+    },
+    "beauty": {
+      "labelTh": "ความงาม",
+      "tokens": [
+        "💄",
+        "🧴",
+        "💅",
+        "💧",
+        "🫧"
+      ]
+    },
+    "car": {
+      "labelTh": "รถ",
+      "tokens": [
+        "🚗",
+        "🏎️",
+        "🚕",
+        "🚨",
+        "🔧"
+      ]
+    },
+    "food": {
+      "labelTh": "อาหาร",
+      "tokens": [
+        "🍜",
+        "🍰",
+        "🍔",
+        "🍕",
+        "🍓"
+      ]
+    },
+    "hand": {
+      "labelTh": "มือ",
+      "tokens": [
+        "👉",
+        "👍",
+        "👏",
+        "🙏",
+        "💪"
+      ]
+    },
+    "warn": {
+      "labelTh": "เตือน",
+      "tokens": [
+        "⛔",
+        "⚠️",
+        "❌",
+        "🚨",
+        "❗"
+      ]
+    },
+    "num": {
+      "labelTh": "ติ๊ก ตัวเลข",
+      "tokens": [
+        "1️⃣",
+        "2️⃣",
+        "3️⃣",
+        "✅",
+        "💡"
+      ]
+    },
+    "animal": {
+      "labelTh": "สัตว์",
+      "tokens": [
+        "🐶",
+        "🐱",
+        "🐼",
+        "🐝",
+        "🦄"
+      ]
+    },
+    "sticker": {
+      "labelTh": "ป้ายสติกเกอร์",
+      "tokens": [
+        "NEW",
+        "HOT",
+        "SALE",
+        "BEST"
+      ]
+    }
+  },
+  "colorGradingSliders": [
+    {
+      "id": "bright",
+      "nameTh": "แสง",
+      "min": -40,
+      "max": 40
+    },
+    {
+      "id": "contrast",
+      "nameTh": "คอนทราสต์",
+      "min": -40,
+      "max": 40
+    },
+    {
+      "id": "sat",
+      "nameTh": "ความสดของสี",
+      "min": -100,
+      "max": 80
+    },
+    {
+      "id": "warm",
+      "nameTh": "ความอุ่น",
+      "min": -50,
+      "max": 50
+    },
+    {
+      "id": "tint",
+      "nameTh": "โทนชมพู / เขียว",
+      "min": -50,
+      "max": 50
+    },
+    {
+      "id": "hue",
+      "nameTh": "เฉดสี",
+      "min": -40,
+      "max": 40
+    },
+    {
+      "id": "hi",
+      "nameTh": "ไฮไลต์ (ส่วนสว่าง)",
+      "min": -50,
+      "max": 50
+    },
+    {
+      "id": "sh",
+      "nameTh": "เงา (ส่วนมืด)",
+      "min": -50,
+      "max": 50
+    },
+    {
+      "id": "gamma",
+      "nameTh": "แกมม่า (โทนกลาง)",
+      "min": -50,
+      "max": 50
+    },
+    {
+      "id": "fade",
+      "nameTh": "เฟด (หม่นแบบฟิล์ม)",
+      "min": 0,
+      "max": 60
+    },
+    {
+      "id": "vig",
+      "nameTh": "ขอบมืด",
+      "min": 0,
+      "max": 80
+    },
+    {
+      "id": "grain",
+      "nameTh": "เกรนฟิล์ม",
+      "min": 0,
+      "max": 60
+    },
+    {
+      "id": "sharp",
+      "nameTh": "ความคม",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "smooth",
+      "nameTh": "หน้าเนียน ลดรอยดำ (นุ่มแต่เก็บขอบ)",
+      "min": 0,
+      "max": 100
+    }
+  ],
+  "colorGradingPresets": {
+    "หน้าเนียน": {
+      "smooth": 55,
+      "sh": 10,
+      "bright": 5,
+      "sat": 6,
+      "warm": 4
+    },
+    "สดใส": {
+      "bright": 6,
+      "contrast": 8,
+      "sat": 25,
+      "warm": 5
+    },
+    "อบอุ่น": {
+      "warm": 30,
+      "sat": 8,
+      "bright": 4
+    },
+    "นุ่ม": {
+      "contrast": -10,
+      "fade": 15,
+      "bright": 6,
+      "smooth": 30
+    },
+    "ฟิล์ม": {
+      "fade": 20,
+      "grain": 25,
+      "warm": 12,
+      "contrast": -6,
+      "vig": 25
+    },
+    "คมเข้ม": {
+      "contrast": 20,
+      "sat": 10,
+      "sharp": 60,
+      "sh": -10
+    },
+    "ขาวดำ": {
+      "sat": -100,
+      "contrast": 8
+    },
+    "ใสสะอาด": {
+      "bright": 10,
+      "contrast": -4,
+      "sat": -5,
+      "warm": -10,
+      "hi": 10
+    },
+    "ผิวสว่าง": {
+      "bright": 8,
+      "gamma": 10,
+      "tint": 8,
+      "smooth": 40
+    },
+    "พาสเทล": {
+      "sat": -25,
+      "fade": 25,
+      "bright": 8
+    },
+    "โทนเย็น": {
+      "warm": -30,
+      "tint": -5
+    },
+    "แดดทอง": {
+      "warm": 40,
+      "sat": 15,
+      "hi": 10,
+      "vig": 20
+    },
+    "อาหารน่ากิน": {
+      "sat": 35,
+      "warm": 20,
+      "contrast": 10,
+      "sharp": 30
+    },
+    "วินเทจ": {
+      "warm": 25,
+      "fade": 30,
+      "sat": -20,
+      "grain": 30,
+      "vig": 35
+    },
+    "มู้ดดี้": {
+      "contrast": 15,
+      "sat": -15,
+      "sh": -20,
+      "vig": 45,
+      "warm": -10
+    },
+    "หนัง": {
+      "contrast": 12,
+      "warm": 15,
+      "tint": -8,
+      "vig": 30,
+      "fade": 10
+    },
+    "ขาวดำเข้ม": {
+      "sat": -100,
+      "contrast": 25,
+      "vig": 30
+    }
+  },
+  "sfxByStyle": {
+    "beauty": [
+      "sparkle2",
+      "chime",
+      "shimmer"
+    ],
+    "home": [
+      "pop1",
+      "snap",
+      "ding-up"
+    ],
+    "gadget": [
+      "click1",
+      "glitch",
+      "whoosh"
+    ],
+    "noface": [
+      "whoosh-soft",
+      "pop2",
+      "chime"
+    ],
+    "talk": [
+      "pop1",
+      "ding-up",
+      "boing"
+    ],
+    "influ": [
+      "pop1",
+      "sparkle2",
+      "ding-up"
+    ],
+    "food": [
+      "bubble",
+      "pop1",
+      "ding-up"
+    ],
+    "pet": [
+      "boing",
+      "bubble",
+      "sparkle2"
+    ],
+    "fashion": [
+      "camera",
+      "whip",
+      "shimmer"
+    ],
+    "edu": [
+      "ding-up",
+      "click2",
+      "whoosh-soft"
+    ],
+    "sale": [
+      "cash",
+      "ding-up",
+      "whip"
+    ]
+  },
+  "transitionsByStyle": {
+    "beauty": [
+      "whoosh-soft",
+      "swish"
+    ],
+    "fashion": [
+      "whip",
+      "camera",
+      "swish"
+    ],
+    "gadget": [
+      "whoosh",
+      "click1",
+      "whip"
+    ],
+    "sale": [
+      "whip",
+      "whoosh"
+    ],
+    "talk": [
+      "swish",
+      "click2"
+    ],
+    "edu": [
+      "whoosh-soft",
+      "click2"
+    ],
+    "food": [
+      "swish",
+      "whoosh-soft"
+    ],
+    "pet": [
+      "swish",
+      "whoosh-soft"
+    ],
+    "home": [
+      "swish",
+      "click2"
+    ],
+    "noface": [
+      "whoosh-soft",
+      "swish"
+    ],
+    "influ": [
+      "swish",
+      "whoosh-soft"
+    ]
+  }
+}

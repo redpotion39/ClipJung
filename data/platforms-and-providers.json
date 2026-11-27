@@ -1,0 +1,255 @@
+{
+  "version": "1.0.0-cleanroom",
+  "webgenAutomationBackends": [
+    {
+      "id": "electron",
+      "driver": "Embedded Electron BrowserWindow + session partition persist:<site>"
+    },
+    {
+      "id": "chrome_cdp",
+      "driver": "External Google Chrome launched with --remote-debugging-port + raw WebSocket DevTools protocol"
+    },
+    {
+      "id": "hfext_extension",
+      "driver": "Loopback HTTP long-poll 127.0.0.1:47321-47325 paired with companion Chrome extension"
+    }
+  ],
+  "webSitesCount": 14,
+  "webSites": [
+    {
+      "id": "flow",
+      "displayName": "Google Flow",
+      "entryUrl": "https://flow.google.com/",
+      "viewUrl": null,
+      "loginUrl": null,
+      "role": "ai_generation_web",
+      "chromeOnly": false,
+      "requiresExtensionBridge": false,
+      "clipjungOfficialAlternative": "Google Vertex AI Imagen / Veo official REST API"
+    },
+    {
+      "id": "gemini",
+      "displayName": "Gemini",
+      "entryUrl": "https://gemini.google.com/app",
+      "viewUrl": null,
+      "loginUrl": null,
+      "role": "ai_generation_web",
+      "chromeOnly": false,
+      "requiresExtensionBridge": false,
+      "clipjungOfficialAlternative": "Google Gemini Developer API (@google/genai)"
+    },
+    {
+      "id": "chatgpt",
+      "displayName": "ChatGPT",
+      "entryUrl": "https://chatgpt.com/",
+      "viewUrl": null,
+      "loginUrl": null,
+      "role": "ai_generation_web",
+      "chromeOnly": true,
+      "requiresExtensionBridge": false,
+      "clipjungOfficialAlternative": "OpenAI Responses / Image API"
+    },
+    {
+      "id": "youtube",
+      "displayName": "YouTube",
+      "entryUrl": "https://studio.youtube.com/",
+      "viewUrl": null,
+      "loginUrl": null,
+      "role": "social_publish",
+      "chromeOnly": false,
+      "requiresExtensionBridge": false,
+      "clipjungOfficialAlternative": "YouTube Data API v3 (OAuth2 videos.insert)"
+    },
+    {
+      "id": "tiktok",
+      "displayName": "TikTok",
+      "entryUrl": "https://www.tiktok.com/tiktokstudio/upload?from=webapp",
+      "viewUrl": "https://www.tiktok.com/tiktokstudio",
+      "loginUrl": "https://www.tiktok.com/login",
+      "role": "social_publish",
+      "chromeOnly": false,
+      "requiresExtensionBridge": false,
+      "clipjungOfficialAlternative": "TikTok Content Posting API v2 + TikTok Shop Creator API"
+    },
+    {
+      "id": "instagram",
+      "displayName": "Instagram",
+      "entryUrl": "https://www.instagram.com/",
+      "viewUrl": "https://www.instagram.com/",
+      "loginUrl": "https://www.instagram.com/accounts/login/",
+      "role": "social_publish",
+      "chromeOnly": true,
+      "requiresExtensionBridge": false,
+      "clipjungOfficialAlternative": "Meta Instagram Graph API (Reels container publish)"
+    },
+    {
+      "id": "x",
+      "displayName": "X",
+      "entryUrl": "https://x.com/compose/post",
+      "viewUrl": "https://x.com/home",
+      "loginUrl": "https://x.com/login",
+      "role": "social_publish",
+      "chromeOnly": true,
+      "requiresExtensionBridge": false,
+      "clipjungOfficialAlternative": "X API v2 media upload + tweets create"
+    },
+    {
+      "id": "suno",
+      "displayName": "Suno",
+      "entryUrl": "https://suno.com/create",
+      "viewUrl": "https://suno.com/me",
+      "loginUrl": "https://suno.com/sign-in",
+      "role": "ai_generation_web",
+      "chromeOnly": false,
+      "requiresExtensionBridge": false,
+      "clipjungOfficialAlternative": "ElevenLabs Music / licensed BGM catalog"
+    },
+    {
+      "id": "shopee",
+      "displayName": "Shopee Affiliate",
+      "entryUrl": "https://affiliate.shopee.co.th/offer/product_offer",
+      "viewUrl": null,
+      "loginUrl": "https://affiliate.shopee.co.th/",
+      "role": "affiliate_shop",
+      "chromeOnly": true,
+      "requiresExtensionBridge": false,
+      "clipjungOfficialAlternative": "Shopee Affiliate Open API (HMAC-signed GraphQL)"
+    },
+    {
+      "id": "vids",
+      "displayName": "Google Vids",
+      "entryUrl": "https://docs.google.com/videos/create?hl=en",
+      "viewUrl": null,
+      "loginUrl": null,
+      "role": "ai_generation_web",
+      "chromeOnly": false,
+      "requiresExtensionBridge": false,
+      "clipjungOfficialAlternative": "Programmatic FFmpeg/Remotion composition + Gemini TTS"
+    },
+    {
+      "id": "metaai",
+      "displayName": "Meta AI",
+      "entryUrl": "https://www.meta.ai/",
+      "viewUrl": null,
+      "loginUrl": null,
+      "role": "ai_generation_web",
+      "chromeOnly": false,
+      "requiresExtensionBridge": false,
+      "clipjungOfficialAlternative": "Open weights / Replicate / fal.ai Flux & Wan models"
+    },
+    {
+      "id": "hfweb",
+      "displayName": "Higgsfield (เว็บ)",
+      "entryUrl": "https://higgsfield.ai/ai/video?model=seedance_2_5",
+      "viewUrl": null,
+      "loginUrl": "https://higgsfield.ai/",
+      "role": "ai_generation_web",
+      "chromeOnly": true,
+      "requiresExtensionBridge": true,
+      "clipjungOfficialAlternative": "fal.ai / Runway / Kling / Seedance official APIs"
+    },
+    {
+      "id": "grok",
+      "displayName": "Grok",
+      "entryUrl": "https://grok.com/imagine",
+      "viewUrl": null,
+      "loginUrl": "https://grok.com/",
+      "role": "ai_generation_web",
+      "chromeOnly": true,
+      "requiresExtensionBridge": false,
+      "clipjungOfficialAlternative": "xAI official API"
+    },
+    {
+      "id": "facebook",
+      "displayName": "Facebook",
+      "entryUrl": "https://www.facebook.com/pages/create",
+      "viewUrl": null,
+      "loginUrl": null,
+      "role": "social_auth",
+      "chromeOnly": false,
+      "requiresExtensionBridge": false,
+      "clipjungOfficialAlternative": "Meta Graph API /video_reels & /{page-id}/videos"
+    }
+  ],
+  "aiCopyAndVisionProviders": [
+    {
+      "id": "cc",
+      "name": "Claude Code CLI",
+      "transport": "Local subprocess claude.exe -p --output-format stream-json"
+    },
+    {
+      "id": "pd",
+      "name": "PD Gateway Worker",
+      "endpoint": "https://pd-auto-ai-gateway.filmbancha127.workers.dev/v1/chat/completions",
+      "defaultModel": "google/gemini-2.5-flash",
+      "note": "Reference only; ClipJung uses user BYOK or its own gateway"
+    },
+    {
+      "id": "gemini",
+      "name": "Google Gemini REST",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI Chat Completions",
+      "endpoint": "https://api.openai.com/v1/chat/completions",
+      "defaultModel": "gpt-4o-mini"
+    },
+    {
+      "id": "claude",
+      "name": "Anthropic Messages API",
+      "endpoint": "https://api.anthropic.com/v1/messages",
+      "defaultModel": "claude-haiku-5-5"
+    }
+  ],
+  "ttsVoiceProviders": [
+    {
+      "id": "pdclone",
+      "name": "PD Voice Clone (Reference)",
+      "baseUrl": "https://app.pd-voiceclone.com/api/v1",
+      "routes": [
+        "/voices",
+        "/tts"
+      ],
+      "clipjungAlternative": "BYOK ElevenLabs / Azure Neural TTS / Open-source Chatterbox"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "baseUrl": "https://api.elevenlabs.io/v1",
+      "routes": [
+        "/voices",
+        "/text-to-speech/:voiceId"
+      ],
+      "defaultModel": "eleven_v3",
+      "premadeFallbackCount": 18
+    }
+  ],
+  "affiliateSources": [
+    {
+      "id": "tiktok_shop",
+      "module": "src/main/shop.js",
+      "endpoints": [
+        "https://shop.tiktok.com/api/v1/streamer_desktop/showcase_product/list",
+        "https://shop.tiktok.com/streamer/showcase"
+      ]
+    },
+    {
+      "id": "shopee_affiliate",
+      "module": "src/main/webkit/shopee/shopee-engine.js",
+      "endpoints": [
+        "https://affiliate.shopee.co.th/api/v3/offer/product/list",
+        "https://affiliate.shopee.co.th/api/v3/gql?q=productOfferLinks",
+        "https://affiliate.shopee.co.th/api/v3/gql?q=batchCustomLink"
+      ]
+    }
+  ],
+  "socialPublishers": [
+    "facebook (Meta Graph API + Page automation)",
+    "tiktok (TikTok Studio DOM + Product Basket attach)",
+    "youtube (YouTube Studio upload + 12h scheduler)",
+    "instagram (Reels DOM upload + schedule)",
+    "x (Compose post DOM + schedule)"
+  ],
+  "clipjungCleanRoomStrategy": "ClipJung strictly uses official public APIs with user-owned OAuth tokens/BYOK keys (YouTube Data API v3, Meta Graph API, TikTok Content Posting API v2, X API v2, Shopee Open API, Gemini/OpenAI/Anthropic/ElevenLabs SDKs), never proprietary Cutpang workers or anti-bot bypass."
+}

@@ -1,0 +1,317 @@
+{
+  "cleanRoomPolicy": "No proprietary binaries copied from Cutpang. All fonts sourced independently via SIL OFL (Google Fonts / Fontsource); audio/SFX/artwork generated or sourced under CC0/royalty-free licenses.",
+  "subtitleTtfFonts": {
+    "count": 14,
+    "license": "SIL Open Font License 1.1 (Google Fonts Thai)",
+    "windowsLibassNote": "Always specify internal TTF Family Name (e.g., 'Kanit ExtraBold' for kanit.ttf) in ASS [V4+ Styles] so Windows libass resolves loaded fontsdir TTFs instead of falling back to ArialMT/LeelawadeeUI.",
+    "entries": [
+      {
+        "key": "kanit",
+        "referenceFilename": "kanit.ttf",
+        "internalFamilyName": "Kanit ExtraBold",
+        "widthMetricK": 1.58,
+        "assBoldFlag": 0
+      },
+      {
+        "key": "mitr",
+        "referenceFilename": "Mitr-Bold.ttf",
+        "internalFamilyName": "Mitr",
+        "widthMetricK": 1.57,
+        "assBoldFlag": -1
+      },
+      {
+        "key": "prompt",
+        "referenceFilename": "prompt.ttf",
+        "internalFamilyName": "Prompt",
+        "widthMetricK": 1.512,
+        "assBoldFlag": -1
+      },
+      {
+        "key": "sriracha",
+        "referenceFilename": "sriracha.ttf",
+        "internalFamilyName": "Sriracha",
+        "widthMetricK": 1.77,
+        "assBoldFlag": 0
+      },
+      {
+        "key": "pattaya",
+        "referenceFilename": "Pattaya-Regular.ttf",
+        "internalFamilyName": "Pattaya",
+        "widthMetricK": 1.388,
+        "assBoldFlag": 0
+      },
+      {
+        "key": "chonburi",
+        "referenceFilename": "Chonburi-Regular.ttf",
+        "internalFamilyName": "Chonburi",
+        "widthMetricK": 1.2,
+        "assBoldFlag": 0
+      },
+      {
+        "key": "itim",
+        "referenceFilename": "Itim-Regular.ttf",
+        "internalFamilyName": "Itim",
+        "widthMetricK": 1.2,
+        "assBoldFlag": 0
+      },
+      {
+        "key": "mali",
+        "referenceFilename": "Mali-Bold.ttf",
+        "internalFamilyName": "Mali",
+        "widthMetricK": 2.122,
+        "assBoldFlag": -1
+      },
+      {
+        "key": "chakra",
+        "referenceFilename": "ChakraPetch-Bold.ttf",
+        "internalFamilyName": "Chakra Petch",
+        "widthMetricK": 1.814,
+        "assBoldFlag": -1
+      },
+      {
+        "key": "bai",
+        "referenceFilename": "BaiJamjuree-Bold.ttf",
+        "internalFamilyName": "Bai Jamjuree",
+        "widthMetricK": 1.786,
+        "assBoldFlag": -1
+      },
+      {
+        "key": "kodchasan",
+        "referenceFilename": "Kodchasan-Bold.ttf",
+        "internalFamilyName": "Kodchasan",
+        "widthMetricK": 1.788,
+        "assBoldFlag": -1
+      },
+      {
+        "key": "athiti",
+        "referenceFilename": "Athiti-Bold.ttf",
+        "internalFamilyName": "Athiti",
+        "widthMetricK": 1.6,
+        "assBoldFlag": -1
+      },
+      {
+        "key": "sarabun",
+        "referenceFilename": "Sarabun-ExtraBold.ttf",
+        "internalFamilyName": "Sarabun ExtraBold",
+        "widthMetricK": 1.853,
+        "assBoldFlag": 0
+      },
+      {
+        "key": "charm",
+        "referenceFilename": "Charm-Bold.ttf",
+        "internalFamilyName": "Charm",
+        "widthMetricK": 2.353,
+        "assBoldFlag": -1
+      }
+    ]
+  },
+  "uiWebFonts": {
+    "familyCount": 32,
+    "woff2SliceCount": 74,
+    "sourcing": "@fontsource/* or Google Fonts static CSS/WOFF2 builds (thai + latin subsets)"
+  },
+  "bgmLibrary": {
+    "slotCount": 9,
+    "format": "mp3/aac 44.1kHz stereo",
+    "slots": [
+      {
+        "slot": "bgm1",
+        "mood": "general_rhythmic",
+        "sourcing": "CC0/royalty-free rhythmic loop normalized to -14 LUFS"
+      },
+      {
+        "slot": "bgm2",
+        "mood": "product_showcase",
+        "sourcing": "CC0/royalty-free showcase groove normalized to -14 LUFS"
+      },
+      {
+        "slot": "bgm3",
+        "mood": "trendy_vertical",
+        "sourcing": "CC0/royalty-free vertical promo bed normalized to -14 LUFS"
+      },
+      {
+        "slot": "calm",
+        "mood": "calm_soft_ambient",
+        "sourcing": "Royalty-free lo-fi ambient pad"
+      },
+      {
+        "slot": "chill",
+        "mood": "chill_groove",
+        "sourcing": "Royalty-free chillhop groove"
+      },
+      {
+        "slot": "cinematic",
+        "mood": "cinematic_dramatic",
+        "sourcing": "Royalty-free percussive dramatic score"
+      },
+      {
+        "slot": "happy",
+        "mood": "happy_bright_pop",
+        "sourcing": "Royalty-free upbeat pop loop"
+      },
+      {
+        "slot": "luxury",
+        "mood": "luxury_sleek_minimal",
+        "sourcing": "Royalty-free lounge house track"
+      },
+      {
+        "slot": "upbeat",
+        "mood": "upbeat_high_energy_sale",
+        "sourcing": "Royalty-free flash-sale promo beat"
+      }
+    ]
+  },
+  "sfxLibrary": {
+    "slotCount": 27,
+    "format": "short mp3/wav sting (<2s)",
+    "slots": [
+      {
+        "slot": "boing",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "bubble",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "camera",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "cash",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "chime",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "click1",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "click2",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "ding-up",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "drop",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "glitch",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "heartbeat",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "hit",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "keyboard",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "ping",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "pop1",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "pop2",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "scratch",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "shimmer",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "snap",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "sparkle2",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "swish",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "swoosh-up",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "typing",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "whip",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "whoosh-soft",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "whoosh",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      },
+      {
+        "slot": "wow",
+        "sourcing": "Procedural WebAudio/SoX synth or CC0 Freesound asset"
+      }
+    ]
+  },
+  "uiImages": {
+    "mascotStates": {
+      "count": 6,
+      "states": [
+        "wave",
+        "walk1",
+        "walk2",
+        "work",
+        "yay",
+        "sad"
+      ],
+      "format": "transparent PNG 256x256/512x512 (original ClipJung mascot)"
+    },
+    "categoryThumbnails": {
+      "count": 11,
+      "categories": [
+        "beauty",
+        "edu",
+        "fashion",
+        "food",
+        "gadget",
+        "home",
+        "influ",
+        "noface",
+        "pet",
+        "sale",
+        "talk"
+      ],
+      "format": "compressed WebP/JPEG category preview card"
+    },
+    "branding": {
+      "slots": [
+        "icon.png",
+        "logo.png",
+        "wordmark.png"
+      ],
+      "note": "Original ClipJung vector/raster branding"
+    }
+  }
+}

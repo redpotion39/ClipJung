@@ -1,0 +1,1111 @@
+{
+  "version": "1.0.0-cleanroom",
+  "referenceVersion": "Cutpang 0.5.11",
+  "preloadBridge": {
+    "globalName": "window.pd",
+    "methods": [
+      {
+        "name": "call",
+        "signature": "call(channel: string, ...args: unknown[]): Promise<unknown>",
+        "transport": "ipcRenderer.invoke"
+      },
+      {
+        "name": "onChanged",
+        "signature": "onChanged(callback: () => void): () => void",
+        "transport": "ipcRenderer.on('changed')"
+      },
+      {
+        "name": "onAgent",
+        "signature": "onAgent(callback: (event: AgentStreamEvent) => void): () => void",
+        "transport": "ipcRenderer.on('agent')"
+      },
+      {
+        "name": "pathOf",
+        "signature": "pathOf(file: File): string",
+        "transport": "webUtils.getPathForFile"
+      }
+    ]
+  },
+  "customProtocol": {
+    "scheme": "pdmedia",
+    "urlFormat": "pdmedia://local/<uriEncodedAbsolutePath>?v=<mtimeMs>",
+    "features": [
+      "HTTP 206 byte-range video seeking",
+      "MIME inference for mp4/mov/webm/jpg/png/mp3/wav"
+    ],
+    "clipjungHardening": "Validate canonical resolved path against explicit managed directories/allowlist rather than trusting raw decoded path"
+  },
+  "ipcChannelCount": 97,
+  "ipcChannels": [
+    {
+      "channel": "snapshot",
+      "domain": "app_core",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `snapshot` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:add",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:add` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:addLocal",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `acc:addLocal` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:remove",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:remove` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:login",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:login` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:refresh",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:refresh` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:cfg",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:cfg` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:scan",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:scan` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:openFolder",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:openFolder` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:favs",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:favs` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "prod:sound",
+      "domain": "products_and_affiliate",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `prod:sound` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:pickFolder",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:pickFolder` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:resetFolder",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:resetFolder` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:folderProduct",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:folderProduct` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:footage",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:footage` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:makeNow",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:makeNow` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "prod:list",
+      "domain": "products_and_affiliate",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `prod:list` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "prod:sync",
+      "domain": "products_and_affiliate",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `prod:sync` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "prod:linkAuto",
+      "domain": "products_and_affiliate",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `prod:linkAuto` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "prod:on",
+      "domain": "products_and_affiliate",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `prod:on` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "prod:link",
+      "domain": "products_and_affiliate",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `prod:link` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "prod:openFolder",
+      "domain": "products_and_affiliate",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `prod:openFolder` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "prod:add",
+      "domain": "products_and_affiliate",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `prod:add` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "prod:del",
+      "domain": "products_and_affiliate",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `prod:del` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "prod:addFiles",
+      "domain": "products_and_affiliate",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `prod:addFiles` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "phone:start",
+      "domain": "lan_phone_intake",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `phone:start` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "phone:status",
+      "domain": "lan_phone_intake",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `phone:status` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "phone:stop",
+      "domain": "lan_phone_intake",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `phone:stop` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "phone:folder",
+      "domain": "lan_phone_intake",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `phone:folder` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "cut:pickDir",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `cut:pickDir` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "cut:pickImg",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `cut:pickImg` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "cut:pick",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `cut:pick` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "raw:list",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `raw:list` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "clip:meta",
+      "domain": "clip_pipeline_and_queue",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `clip:meta` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "clip:move",
+      "domain": "clip_pipeline_and_queue",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `clip:move` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "clip:metaAll",
+      "domain": "clip_pipeline_and_queue",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `clip:metaAll` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "pack:set",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `pack:set` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "cats:set",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `cats:set` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "raw:del",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `raw:del` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "script:decide",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `script:decide` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "voice:pickFile",
+      "domain": "voice_and_audio",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `voice:pickFile` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "cut:run",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `cut:run` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "tpl:saveMine",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `tpl:saveMine` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "tpl:delMine",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `tpl:delMine` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "foot:assign",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `foot:assign` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "prod:img",
+      "domain": "products_and_affiliate",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `prod:img` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "tpl:data",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `tpl:data` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "acc:preview",
+      "domain": "accounts_and_spaces",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `acc:preview` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "clip:retry",
+      "domain": "clip_pipeline_and_queue",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `clip:retry` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "clip:approve",
+      "domain": "clip_pipeline_and_queue",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `clip:approve` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "foot:trash",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `foot:trash` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "foot:reset",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `foot:reset` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "clip:postNow",
+      "domain": "clip_pipeline_and_queue",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `clip:postNow` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "clip:cancel",
+      "domain": "clip_pipeline_and_queue",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `clip:cancel` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "clip:purge",
+      "domain": "clip_pipeline_and_queue",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `clip:purge` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "clip:show",
+      "domain": "clip_pipeline_and_queue",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `clip:show` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "texts:save",
+      "domain": "ai_copy_and_models",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `texts:save` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "texts:reset",
+      "domain": "ai_copy_and_models",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `texts:reset` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "ai:set",
+      "domain": "ai_copy_and_models",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `ai:set` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "ai:test",
+      "domain": "ai_copy_and_models",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `ai:test` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "claude:status",
+      "domain": "claude_cli_runtime",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `claude:status` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "claude:login",
+      "domain": "claude_cli_runtime",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `claude:login` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "claude:loginCode",
+      "domain": "claude_cli_runtime",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `claude:loginCode` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "claude:install",
+      "domain": "claude_cli_runtime",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `claude:install` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "claude:set",
+      "domain": "claude_cli_runtime",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `claude:set` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "clip:revise",
+      "domain": "clip_pipeline_and_queue",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `clip:revise` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "claude:probe",
+      "domain": "claude_cli_runtime",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `claude:probe` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "voice:key",
+      "domain": "voice_and_audio",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `voice:key` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "voice:list",
+      "domain": "voice_and_audio",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `voice:list` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "sfx:list",
+      "domain": "voice_and_audio",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `sfx:list` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "bgm:list",
+      "domain": "voice_and_audio",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `bgm:list` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "bgm:add",
+      "domain": "voice_and_audio",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `bgm:add` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "bgm:del",
+      "domain": "voice_and_audio",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `bgm:del` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "bgm:folder",
+      "domain": "voice_and_audio",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `bgm:folder` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "ban:set",
+      "domain": "studio_cut_and_templates",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `ban:set` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "voice:test",
+      "domain": "voice_and_audio",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `voice:test` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "ai:model",
+      "domain": "ai_copy_and_models",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `ai:model` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "drive:pick",
+      "domain": "google_drive_intake",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `drive:pick` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "drive:reset",
+      "domain": "google_drive_intake",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `drive:reset` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "drive:open",
+      "domain": "google_drive_intake",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `drive:open` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "drive:install",
+      "domain": "google_drive_intake",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `drive:install` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "drive:signin",
+      "domain": "google_drive_intake",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `drive:signin` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "set",
+      "domain": "app_core",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `set` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "lic:activate",
+      "domain": "licensing",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `lic:activate` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "lic:release",
+      "domain": "licensing",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `lic:release` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "lic:trial",
+      "domain": "licensing",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `lic:trial` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "lic:buy",
+      "domain": "licensing",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `lic:buy` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "lic:check",
+      "domain": "licensing",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `lic:check` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "lic:remove",
+      "domain": "licensing",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `lic:remove` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "upd:check",
+      "domain": "auto_updater",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `upd:check` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "upd:install",
+      "domain": "auto_updater",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `upd:install` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "open:url",
+      "domain": "app_core",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `open:url` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "agent:state",
+      "domain": "agent_chat",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `agent:state` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "agent:send",
+      "domain": "agent_chat",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `agent:send` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "agent:stop",
+      "domain": "agent_chat",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `agent:stop` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "agent:new",
+      "domain": "agent_chat",
+      "sourceModule": "main.js",
+      "acceptsArguments": false,
+      "recommendedValidation": "Validate `agent:new` arguments via Zod schema in main process before execution"
+    },
+    {
+      "channel": "agent:confirm",
+      "domain": "agent_chat",
+      "sourceModule": "main.js",
+      "acceptsArguments": true,
+      "recommendedValidation": "Validate `agent:confirm` arguments via Zod schema in main process before execution"
+    }
+  ],
+  "agentHttpBridge": {
+    "bindHost": "127.0.0.1",
+    "port": "ephemeral (0, bound on demand during active Agent Chat session)",
+    "authHeader": "x-pdclip-token",
+    "unauthorizedResponse": {
+      "status": 403,
+      "body": {
+        "error": "unauthorized"
+      }
+    },
+    "maxBodyBytes": 1000000,
+    "routes": [
+      {
+        "method": "GET",
+        "path": "/tools",
+        "returns": "Array of MCP tool schemas"
+      },
+      {
+        "method": "POST",
+        "path": "/call",
+        "body": {
+          "name": "string",
+          "arguments": "object"
+        },
+        "returns": "MCP tool execution result or confirmation timeout"
+      }
+    ]
+  },
+  "extensionBridgeHfext": {
+    "bindHost": "127.0.0.1",
+    "ports": [
+      47321,
+      47322,
+      47323,
+      47324,
+      47325
+    ],
+    "authHeader": "x-pd-hfx: 1",
+    "allowedOrigins": [
+      "chrome-extension://ibdklehljjccibbkfpekffiijfdceekf",
+      "https://higgsfield.ai"
+    ],
+    "routes": [
+      "/hfx/hello",
+      "/hfx/poll",
+      "/hfx/result"
+    ]
+  },
+  "stdioMcpServer": {
+    "entry": "src/mcp/server.js (unpacked from ASAR)",
+    "runtime": "ELECTRON_RUN_AS_NODE=1",
+    "env": [
+      "PDCLIP_URL",
+      "PDCLIP_TOKEN"
+    ],
+    "protocolVersion": "2025-06-18",
+    "serverInfo": {
+      "name": "pdclip",
+      "version": "0.1.0"
+    },
+    "methods": [
+      "initialize",
+      "notifications/initialized",
+      "tools/list",
+      "tools/call",
+      "ping",
+      "resources/list",
+      "prompts/list"
+    ]
+  },
+  "confirmationTimeoutMs": 1800000,
+  "mcpToolCount": 14,
+  "mcpTools": [
+    {
+      "name": "list_accounts",
+      "description": "รายชื่อบัญชี TikTok ในโปรแกรม พร้อมสถานะเข้าสู่ระบบ บอทเปิด/ปิด คลิปต่อวัน จำนวนฟุตพร้อมใช้ คลิปที่ตั้งเวลาไว้ ปัญหาที่ต้องแก้",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "requiresConfirmation": false,
+      "confirmationRule": null
+    },
+    {
+      "name": "list_footage",
+      "description": "คลิปดิบ · source \"library\" = คลังคลิปดิบที่ผู้ใช้เพิ่มจากคอม/มือถือ/โฟลเดอร์ (มีหมวด + จำนวนครั้งที่ถูกใช้ตัด) · source \"account\" = ฟุตในโฟลเดอร์ Drive ของบัญชี (ต้องระบุ account) · คืนรายชื่อหมวดด้วย",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "library",
+              "account"
+            ],
+            "description": "ค่าเริ่ม library"
+          },
+          "account": {
+            "type": "string",
+            "description": "id บัญชี (จาก list_accounts)"
+          },
+          "category": {
+            "type": "string",
+            "description": "กรองตามหมวด (library)"
+          },
+          "unused_only": {
+            "type": "boolean",
+            "description": "เฉพาะที่ยังไม่เคยใช้"
+          },
+          "offset": {
+            "type": "number"
+          },
+          "limit": {
+            "type": "number",
+            "description": "ค่าเริ่ม 40 สูงสุด 200"
+          }
+        }
+      },
+      "requiresConfirmation": false,
+      "confirmationRule": null
+    },
+    {
+      "name": "list_styles",
+      "description": "สไตล์หน้าตาสำเร็จรูป (ตามหมวดสินค้า) · แม่แบบของฉัน · แนวข้อความ AI · แบบการตัด (footMode) · เพลงประกอบในตัว",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "requiresConfirmation": false,
+      "confirmationRule": null
+    },
+    {
+      "name": "get_account_settings",
+      "description": "ค่าตั้งของบัญชี (แบบตัด ความยาว ข้อความ ชั้นบนคลิป สไตล์ เพลง เสียงพากย์ ช่วงเวลาโพสต์ คลิปต่อวัน ตรวจก่อนโพสต์ ฯลฯ)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "account"
+        ]
+      },
+      "requiresConfirmation": false,
+      "confirmationRule": null
+    },
+    {
+      "name": "set_account_settings",
+      "description": "แก้ค่าตั้งของบัญชี (รวมกับค่าเดิม ช่องที่ไม่ส่งไม่เปลี่ยน) · คีย์ที่แก้ได้: footMode (raw|remix|merge|talk) · len [ต่ำสุด,สูงสุด] วินาที ([0,0] = อัตโนมัติ) · textSrc (lib|ai) · aiStyle · aiNote · layers {head,prod,price,fomo} · style_preset (id จาก list_styles) · my_template (ชื่อแม่แบบของฉัน) · sound {mode: favorites|foryou|off, vol} · voice {on} · perDay · windows [{from:\"HH:MM\",to:\"HH:MM\",n,now}] · ahead (วัน) · review (ตรวจก่อนโพสต์) · basket (ปักตะกร้า) · dedupe · maxUses · on (บอทตัด+โพสต์อัตโนมัติ: เปิด = ต้องให้ผู้ใช้อนุญาต)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "settings": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "account",
+          "settings"
+        ]
+      },
+      "requiresConfirmation": true,
+      "confirmationRule": "Confirmation required when enabling autopilot (`settings.on === true`)"
+    },
+    {
+      "name": "start_cut",
+      "description": "สั่งตัดคลิป (ทำเบื้องหลัง คืนทันที) · files = รายการ path จาก list_footage หรือ \"auto\" ให้แอปเลือกจากคลัง (กรอง category ได้ เลือกที่ใช้น้อยก่อน) · mode: raw (1 ฟุต = 1 คลิป ทั้งฟุต) / remix (ยำหลายฟุตเป็นคลิปเดียว) / merge (รวม 4 ฟุต) / talk (คนพูดเป็นหลัก + ภาพแทรก) · count = จำนวนผลงาน · post: none (เก็บไว้ในคลิปที่ตัดแล้ว · ค่าเริ่ม) / queue (เข้าตารางโพสต์ของบัญชี) / now (โพสต์ทันที) · queue/now ต้องให้ผู้ใช้อนุญาต",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "files": {
+            "description": "array ของ path หรือ \"auto\""
+          },
+          "category": {
+            "type": "string"
+          },
+          "count": {
+            "type": "number"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "raw",
+              "remix",
+              "merge",
+              "talk"
+            ]
+          },
+          "len": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "[ต่ำสุด, สูงสุด] วินาที · [0,0] อัตโนมัติ · ไม่ส่ง = ตามค่าตั้งบัญชี"
+          },
+          "product_id": {
+            "type": "string"
+          },
+          "product_name": {
+            "type": "string",
+            "description": "ชื่อสินค้า (เมื่อไม่ได้ผูกสินค้าในตะกร้า)"
+          },
+          "product_image": {
+            "type": "string",
+            "description": "path ภาพสินค้าที่ได้จาก fetch_product_image (ใช้แปะบนคลิปเมื่อไม่ได้ผูกสินค้าในแท็บสินค้า)"
+          },
+          "post": {
+            "type": "string",
+            "enum": [
+              "none",
+              "queue",
+              "now"
+            ]
+          },
+          "head": {
+            "type": "string",
+            "description": "พาดหัวที่ผู้ใช้กำหนดเอง (ไม่ส่ง = ให้ระบบคิด)"
+          },
+          "caption": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "account"
+        ]
+      },
+      "requiresConfirmation": true,
+      "confirmationRule": "Confirmation required when `post` is `'queue'` or `'now'`"
+    },
+    {
+      "name": "product_page_images",
+      "description": "เปิดหน้าสินค้า (Shopee / TikTok Shop / Lazada / เว็บร้าน ที่ต้องใช้เบราว์เซอร์ถึงจะขึ้น) ในหน้าต่างซ่อนของแอป แล้วดึงชื่อสินค้า + ลิงก์ภาพสินค้า (ภาพแรก = ภาพหลัก) · ผู้ใช้ส่งลิงก์สินค้ามา = ใช้อันนี้ก่อน WebFetch · ได้ลิงก์ภาพแล้วส่งต่อให้ fetch_product_image",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "requiresConfirmation": false,
+      "confirmationRule": null
+    },
+    {
+      "name": "fetch_product_image",
+      "description": "โหลดภาพสินค้าจากลิงก์ภาพ (https · jpg/png/webp) มาเก็บในเครื่อง เพื่อใช้แปะบนคลิป · หาภาพเองได้ด้วย WebSearch/WebFetch (เลือกภาพสินค้าชัด พื้นสะอาด ตรงรุ่น/สีที่ผู้ใช้บอก) · โหลดแล้วเปิดดูไฟล์ด้วย Read ก่อนใช้ว่าตรงสินค้าจริง · ได้ path ไปใส่ start_cut.product_image",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "requiresConfirmation": false,
+      "confirmationRule": null
+    },
+    {
+      "name": "list_cut_clips",
+      "description": "คลิปที่ตัดแล้ว · stage: done (เก็บไว้) / review (รอตรวจ) / scheduled (ตั้งเวลาแล้ว) / posted / producing / dropped · คืน id สำหรับโพสต์",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          }
+        }
+      },
+      "requiresConfirmation": false,
+      "confirmationRule": null
+    },
+    {
+      "name": "queue_status",
+      "description": "งานตัดที่กำลังทำ/ความคืบหน้า + คิวโพสต์ที่ตั้งเวลาไว้ของแต่ละบัญชี",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string"
+          }
+        }
+      },
+      "requiresConfirmation": false,
+      "confirmationRule": null
+    },
+    {
+      "name": "schedule_post",
+      "description": "ตั้งเวลาโพสต์คลิปที่ตัดแล้ว (ต้องให้ผู้ใช้อนุญาต) · clip_ids · account = ย้ายไปโพสต์บัญชีนี้ (ไม่ส่ง = บัญชีเดิม) · times = เวลา ISO ต่อคลิปตามลำดับ (ไม่ส่ง = ช่องว่างถัดไปของตารางโพสต์บัญชี) · product_id = ปักตะกร้าสินค้านี้ (\"\" = ไม่ปัก)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clip_ids": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "account": {
+            "type": "string"
+          },
+          "times": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "product_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clip_ids"
+        ]
+      },
+      "requiresConfirmation": true,
+      "confirmationRule": "Confirmation required before queueing clips for social publishing"
+    },
+    {
+      "name": "post_now",
+      "description": "โพสต์คลิปขึ้น TikTok ทันที (ต้องให้ผู้ใช้อนุญาต) · clip_ids · account = ย้ายไปบัญชีนี้ก่อน (เฉพาะคลิปที่ยังไม่โพสต์)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clip_ids": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "account": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "clip_ids"
+        ]
+      },
+      "requiresConfirmation": true,
+      "confirmationRule": "Confirmation required before immediate social publishing"
+    },
+    {
+      "name": "cancel_clips",
+      "description": "ยกเลิกคลิป/ถอนออกจากคิวโพสต์ (ต้องให้ผู้ใช้อนุญาต) · คลิปที่โพสต์แล้วถอนไม่ได้",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "clip_ids": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "required": [
+          "clip_ids"
+        ]
+      },
+      "requiresConfirmation": true,
+      "confirmationRule": "Confirmation required before cancelling/removing queued clips"
+    },
+    {
+      "name": "claude_quota",
+      "description": "โควต้า Claude ที่ใช้ไป (รอบ 5 ชม. / สัปดาห์) + เวลารีเซ็ต",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "requiresConfirmation": false,
+      "confirmationRule": null
+    }
+  ]
+}

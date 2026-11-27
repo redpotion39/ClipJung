@@ -1,0 +1,98 @@
+/* ClipJung Clean-Room Design Tokens (generated from replica/design/tokens.json) */
+:root {
+  color-scheme: dark;
+  --color-bg: #0b0d12;
+  --color-bg-rail: #0f1218;
+  --color-surface: #141821;
+  --color-surface-2: #1b202d;
+  --color-surface-3: #242b3c;
+  --color-border: #2a3245;
+  --color-border-input: #7c89a6;
+  --color-text: #eef1f6;
+  --color-text-muted: #9aa5ba;
+  --color-accent: #dce3f0;
+  --color-on-accent: #0b0d12;
+  --color-danger: #ff707d;
+  --color-on-danger: #0b0d12;
+  --color-success: #4cd69e;
+  --color-on-success: #0b0d12;
+  --color-warning: #f4bd58;
+  --color-on-warning: #0b0d12;
+
+  --font-sans: "IBM Plex Sans Thai", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Kanit", "IBM Plex Sans Thai", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --type-xs-size: 12px;
+  --type-xs-line: 16px;
+  --type-xs-weight: 500;
+  --type-sm-size: 14px;
+  --type-sm-line: 20px;
+  --type-sm-weight: 400;
+  --type-base-size: 16px;
+  --type-base-line: 24px;
+  --type-base-weight: 400;
+  --type-lg-size: 20px;
+  --type-lg-line: 28px;
+  --type-lg-weight: 600;
+  --type-xl-size: 28px;
+  --type-xl-line: 34px;
+  --type-xl-weight: 700;
+  --type-display-size: 40px;
+  --type-display-line: 44px;
+  --type-display-weight: 700;
+
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-pop: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --shadow-focus: 0 0 0 2px #dce3f0;
+
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 300ms;
+  --motion-ease: cubic-bezier(.2, .8, .2, 1);
+
+  --layout-sidebar-w: 252px;
+  --layout-topbar-h: 56px;
+  --layout-max-w: 1440px;
+  --layout-studio-w: 340px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--type-sm-size);
+  line-height: var(--type-sm-line);
+  -webkit-font-smoothing: antialiased;
+}
+.tabular-nums { font-variant-numeric: tabular-nums; }
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
