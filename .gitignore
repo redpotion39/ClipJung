@@ -4,3 +4,8 @@ dist/
 *.log
 .env
 .env.*
+!.env.example
+storage/
+*.db
+*.db-wal
+*.db-shm

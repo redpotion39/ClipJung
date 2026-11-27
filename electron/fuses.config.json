@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "fuses": {
+    "RunAsNode": false,
+    "EnableCookieEncryption": true,
+    "EnableNodeOptionsEnvironmentVariable": false,
+    "EnableNodeCliInspectArguments": false,
+    "EnableEmbeddedAsarIntegrityValidation": true,
+    "OnlyLoadAppFromAsar": true,
+    "GrantFileProtocolExtraPrivileges": false
+  },
+  "webPreferences": {
+    "sandbox": true,
+    "contextIsolation": true,
+    "nodeIntegration": false,
+    "webSecurity": true
+  },
+  "mediaProtocol": {
+    "scheme": "clipjung-media",
+    "requiresWorkspaceAllowlist": true
+  }
+}

@@ -1,4 +1,3 @@
-import * as React from "react";
 import { ShieldAlert, CheckCircle2, XCircle, Clock } from "lucide-react";
 import { Button } from "./Button";
 import { StatusBadge } from "./Badge";

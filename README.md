@@ -20,6 +20,12 @@
 | [replica/design/components.md](./replica/design/components.md) | สเปก **18 Components** ครบทุก state (`default/hover/active/focus/disabled/loading/error/empty`) & A11y |
 | [replica/design/showcase.html](./replica/design/showcase.html) | หน้า `/design` แสดง tokens, type scale และ UI primitives แบบแยกเดี่ยว |
 | [replica/design/primitives/index.ts](./replica/design/primitives/index.ts) | React + TypeScript UI Primitives 13 ไฟล์ (ใช้ Lucide MIT, ไร้ raw hex, WAI-ARIA/Radix pattern) |
+| [replica/build-log.md](./replica/build-log.md) | บันทึกการสร้างหน้าจอ `S-01`–`S-10` ครบทุกสถานะและจุดรอเชื่อมต่อ `/replica-backend` |
+| [replica/backend.md](./replica/backend.md) | คู่มือหลังบ้าน Auth/SQLite/Postgres RLS, Official APIs, Stripe Test Mode, Privacy & Security Checklist |
+| [src/App.tsx](./src/App.tsx) | React + Vite + TypeScript frontend application (ครบทั้ง 10 หน้าจอ + `/design` + Live API Hydration) |
+| [server/app.ts](./server/app.ts) | Node 24 Backend API (Auth, SQLite WAL, FFmpeg/ffprobe, Stripe Webhooks, Loopback MCP, Official Adapters) |
+| [db/migrations/0001_local_sqlite.sql](./db/migrations/0001_local_sqlite.sql) | SQLite + Postgres RLS checked-in migrations (`db/migrations/*.sql`) และ `.env.example` |
+| [replica/clone-screens/S-01.png](./replica/clone-screens/S-01.png) | ภาพหน้าจอจริงจากการทดสอบ E2E (`S-01.png`–`S-10.png`) บน Chrome Headless ที่ 1440×900 |
 
 ### B. Technical Documentation (`docs/`)
 | ไฟล์ | เนื้อหา |
@@ -72,6 +78,7 @@
 2. **Process Isolation & IPC Validation:** เปิด `sandbox: true`, `contextIsolation: true`, `nodeIntegration: false`, Validate ทุก argument ของทั้ง 97 IPC channels ด้วย Zod และจำกัดสิทธิ์ `pdmedia://` เฉพาะ workspace directories
 3. **Zero Proprietary Carryover:** ไม่มี `_0x` obfuscated source, ไม่มีข้อความประกาศซอร์สปิดของต้นทาง, ไม่มีข้อความ copy-bank ดิบ, ไม่มีการ bypass license/CAPTCHA และไม่มี binary ลิขสิทธิ์ (PNG/JPG/TTF/WOFF2/MP3) ใน `D:\project\clipjung`
 
-## 4. Next Step (`replica-design`)
+## 4. Next Step (`replica-test`)
 
-- **Next Phase:** Run **`/replica-build`** (และรัน **`/replica-brand`** ก่อนเปิดตัวเพื่อเปลี่ยน placeholder `accent` จาก [tokens.json](./replica/design/tokens.json) เป็นสีแบรนด์ของ ClipJung เอง)
+- **Current Build:** Frontend ครบทั้ง `10/10` หน้าจอ + Backend API (`Auth`, `SQLite WAL`, `Postgres RLS`, `Stripe Test`, `Resend`, `FFmpeg/ffprobe`, `Loopback MCP`, `Official OAuth/BYOK`) พร้อมชุดทดสอบ `npm run test:backend` แล้ว
+- **Next Phase:** Run **`/replica-test`** (ทดสอบ end-to-end ครบทุก user flow) และ **`/replica-brand`** ก่อนเปิดตัวเพื่อเปลี่ยน placeholder `accent` จาก [tokens.json](./replica/design/tokens.json) เป็นสีแบรนด์ของ ClipJung เอง แล้วจึง **`/replica-deploy`** ครับ
